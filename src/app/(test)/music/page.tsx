@@ -17,9 +17,10 @@ export default function SpotifyClone() {
       <Header />
       <Sidebar />
 
-      {/* Main */}
       <Box component='main' sx={{ flexGrow: 1, p: 3 }}>
         <Toolbar />
+
+        {/* Main */}
         <Box sx={{ mb: 4 }}>
           <Box
             sx={{
@@ -34,20 +35,7 @@ export default function SpotifyClone() {
               Show all
             </Typography>
           </Box>
-          {/* Main Content */}
           <div>Content here</div>
-        </Box>
-        <Box
-          sx={{
-            position: 'fixed',
-            bottom: 0,
-            left: 0,
-            right: 0,
-            bgcolor: '#181818',
-            p: 2,
-          }}
-        >
-          Play music
         </Box>
       </Box>
     </Box>
