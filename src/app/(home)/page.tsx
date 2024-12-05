@@ -1,14 +1,9 @@
+import { albumApi } from '@/apis/album-api';
 import SongCard from '@/components/song/card';
 import { Box, Grid2 as Grid, Typography } from '@mui/material';
 
 export default async function HomePage() {
-  const res = await fetch(
-    `${process.env.BACKEND_URL}/albums/pagination?page=1&limit=6`
-  );
-
-  const data = await res.json();
-
-  console.log('check data', data);
+  const data = await albumApi.getAll();
 
   return (
     <Box sx={{ mb: 4 }}>
