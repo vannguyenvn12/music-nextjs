@@ -1,4 +1,5 @@
-import { Box, Typography } from '@mui/material';
+import SongCard from '@/components/song/card';
+import { Box, Grid2 as Grid, Typography } from '@mui/material';
 
 export default function HomePage() {
   return (
@@ -16,7 +17,13 @@ export default function HomePage() {
           Show all
         </Typography>
       </Box>
-      <div>Content here</div>
+      <Grid container spacing={2}>
+        {[...new Array(6).fill(0)].map((item, index) => (
+          <Grid size={2} key={index}>
+            <SongCard />
+          </Grid>
+        ))}
+      </Grid>
     </Box>
   );
 }

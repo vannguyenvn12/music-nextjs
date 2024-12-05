@@ -1,5 +1,5 @@
-import Header from '@/components/common/Header';
-import Sidebar from '@/components/common/Sidebar';
+import Header from '@/components/common/header';
+import Sidebar from '@/components/common/sidebar';
 import { Box, CssBaseline, Toolbar } from '@mui/material';
 
 export default function HomeLayout({
