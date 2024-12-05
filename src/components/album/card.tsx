@@ -5,9 +5,10 @@ import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import { Box, Button } from '@mui/material';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-import { generateNumber } from '@/libs/generateNumber';
+import { generateNumber } from '@/libs/common/generateNumber';
+import { IAlbum } from '@/libs/models/album-model';
 
-export default function SongCard({ song }: { song: any }) {
+export default function AlbumCard({ album }: { album: IAlbum }) {
   return (
     <Card
       sx={{
@@ -51,7 +52,7 @@ export default function SongCard({ song }: { song: any }) {
           component='div'
           sx={{ color: '#fff' }}
         >
-          {song.title}
+          {album.title}
         </Typography>
       </CardContent>
     </Card>

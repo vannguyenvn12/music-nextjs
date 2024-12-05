@@ -1,5 +1,5 @@
 import { albumApi } from '@/apis/album-api';
-import SongCard from '@/components/song/card';
+import AlbumCard from '@/components/album/card';
 import { Box, Grid2 as Grid, Typography } from '@mui/material';
 
 export default async function HomePage() {
@@ -21,9 +21,9 @@ export default async function HomePage() {
         </Typography>
       </Box>
       <Grid container spacing={2}>
-        {data.data.map((song) => (
-          <Grid size={2} key={song._id}>
-            <SongCard song={song} />
+        {data.data.map((album) => (
+          <Grid size={2} key={album._id}>
+            <AlbumCard album={album} />
           </Grid>
         ))}
       </Grid>
