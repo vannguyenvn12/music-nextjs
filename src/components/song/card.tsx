@@ -5,8 +5,9 @@ import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import { Box, Button } from '@mui/material';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import { generateNumber } from '@/libs/generateNumber';
 
-export default function SongCard() {
+export default function SongCard({ song }: { song: any }) {
   return (
     <Card
       sx={{
@@ -21,7 +22,7 @@ export default function SongCard() {
         <CardMedia
           component='img'
           height='140'
-          image='https://img.freepik.com/free-photo/beautiful-natural-view-landscape_23-2150787996.jpg'
+          image={`https://picsum.photos/id/${generateNumber(1, 300)}/200/300`}
           alt='green iguana'
         />
         <Box
@@ -50,10 +51,7 @@ export default function SongCard() {
           component='div'
           sx={{ color: '#fff' }}
         >
-          Lizard
-        </Typography>
-        <Typography variant='body2' sx={{ color: '#fff' }}>
-          Lizards are a
+          {song.title}
         </Typography>
       </CardContent>
     </Card>
