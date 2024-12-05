@@ -23,7 +23,7 @@ export default function AlbumCard({ album }: { album: IAlbum }) {
         <CardMedia
           component='img'
           height='140'
-          image={`https://picsum.photos/id/${generateNumber(1, 300)}/200/300`}
+          image={`https://picsum.photos/id/${generateNumber(1, 200)}/200/300`}
           alt='green iguana'
         />
         <Box
