@@ -38,6 +38,7 @@ export default function AudioFooter() {
         autoPlay
         src='http://localhost:5001/audio/audioFile-1731692155951-376380711.mp3'
         onPlay={() => console.log('onPlay')}
+        volume={0.2}
       />
     </Box>
   );

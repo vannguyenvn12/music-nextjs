@@ -6,13 +6,6 @@ import { Box, Grid2 as Grid, Typography } from '@mui/material';
 export default async function HomePage() {
   const data = await albumApi.getAll();
 
-  console.log('check data', data.data);
-
-  // {
-  //   Burgundy: [{}, {}],
-  //   Tubebackr: [{}]
-  // }
-
   const result: { [key: string]: IAlbum[] } = {};
 
   for (const item of data.data) {
@@ -25,8 +18,6 @@ export default async function HomePage() {
       }
     }
   }
-
-  console.log('check result', Object.entries(result));
 
   return (
     <>

@@ -3,10 +3,10 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
-import { Box, Button } from '@mui/material';
-import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import { Box } from '@mui/material';
 import { generateNumber } from '@/libs/common/generateNumber';
 import { IAlbum } from '@/libs/models/album-model';
+import PlaySongButton from './play-song-button';
 
 export default function AlbumCard({ album }: { album: IAlbum }) {
   return (
@@ -23,7 +23,7 @@ export default function AlbumCard({ album }: { album: IAlbum }) {
         <CardMedia
           component='img'
           height='140'
-          image={`https://picsum.photos/id/${generateNumber(1, 200)}/200/300`}
+          image={`https://picsum.photos/id/${generateNumber(1, 200)}/200/300`} // assume it work
           alt='green iguana'
         />
         <Box
@@ -36,13 +36,7 @@ export default function AlbumCard({ album }: { album: IAlbum }) {
             transition: 'all .2s ease-in-out',
           }}
         >
-          <Button
-            variant='contained'
-            color='success'
-            sx={{ borderRadius: '50%', padding: '14px 4px' }}
-          >
-            <PlayArrowIcon />
-          </Button>
+          <PlaySongButton album={album} />
         </Box>
       </Box>
       <CardContent sx={{ background: '#000000ea' }}>
