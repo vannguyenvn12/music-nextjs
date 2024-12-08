@@ -17,8 +17,19 @@ export default function AudioFooter() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    if (isPlaying) audioRef.current?.audio?.current?.play();
-    if (!isPlaying) audioRef.current?.audio?.current?.pause();
+    const tryPlay = async () => {
+      if (isPlaying) {
+        try {
+          await audioRef.current?.audio?.current?.play();
+        } catch {
+          console.warn('Play warn');
+        }
+      } else {
+        audioRef.current?.audio?.current?.pause();
+      }
+    };
+
+    tryPlay();
   }, [isPlaying]);
 
   useEffect(() => {
