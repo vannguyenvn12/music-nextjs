@@ -6,8 +6,11 @@ import 'react-h5-audio-player/lib/styles.css';
 
 import './common.css';
 import { useEffect, useState } from 'react';
+import { useAudioContext } from '@/context/audio-context';
 
 export default function AudioFooter() {
+  const { audio } = useAudioContext();
+
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -36,9 +39,9 @@ export default function AudioFooter() {
         }}
         layout='stacked-reverse'
         autoPlay
-        src='http://localhost:5001/audio/audioFile-1731692155951-376380711.mp3'
+        src={audio}
         onPlay={() => console.log('onPlay')}
-        volume={0.2}
+        volume={0}
       />
     </Box>
   );
