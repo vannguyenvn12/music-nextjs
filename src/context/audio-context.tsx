@@ -5,11 +5,19 @@ import React, { createContext, useContext, useState } from 'react';
 interface IAudioContext {
   audio: string | undefined;
   setAudio: (audio: string | undefined) => void;
+  isPlaying: boolean;
+  setIsPlaying: (isPlaying: boolean) => void;
+  currentSongId: string | undefined;
+  setCurrentSongId: (currentSongId: string | undefined) => void;
 }
 
 const AudioContext = createContext<IAudioContext>({
   audio: undefined,
   setAudio: () => {},
+  isPlaying: false,
+  setIsPlaying: () => {},
+  currentSongId: undefined,
+  setCurrentSongId: () => {},
 });
 
 export default function AudioProvider({
@@ -18,9 +26,20 @@ export default function AudioProvider({
   children: React.ReactNode;
 }) {
   const [audio, setAudio] = useState<string | undefined>();
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentSongId, setCurrentSongId] = useState<string | undefined>();
 
   return (
-    <AudioContext.Provider value={{ audio, setAudio }}>
+    <AudioContext.Provider
+      value={{
+        audio,
+        setAudio,
+        isPlaying,
+        setIsPlaying,
+        currentSongId,
+        setCurrentSongId,
+      }}
+    >
       {children}
     </AudioContext.Provider>
   );

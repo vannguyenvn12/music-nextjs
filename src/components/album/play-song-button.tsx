@@ -7,18 +7,28 @@ import { songApi } from '@/apis/song-api';
 import { generateAudioUrl } from '@/libs/common/generateUrl';
 import { useAudioContext } from '@/context/audio-context';
 
+import PauseIcon from '@mui/icons-material/Pause';
+
 export default function PlaySongButton({ album }: { album: IAlbum }) {
-  const { setAudio } = useAudioContext();
+  const { setAudio, isPlaying, setIsPlaying, currentSongId, setCurrentSongId } =
+    useAudioContext();
 
   const handlePlay = async () => {
     const firstSong = album.songs[0];
 
-    if (firstSong) {
+    if (!firstSong) return;
+
+    if (isPlaying && currentSongId === firstSong) {
+      setIsPlaying(false);
+      setCurrentSongId(undefined);
+    } else {
       // Fetch API the get a song
       const data = await songApi.get(firstSong);
       const audioUrl = generateAudioUrl(data.data.audioFile);
 
       setAudio(audioUrl);
+      setIsPlaying(true);
+      setCurrentSongId(firstSong);
     }
   };
 
@@ -29,7 +39,11 @@ export default function PlaySongButton({ album }: { album: IAlbum }) {
       sx={{ borderRadius: '50%', padding: '14px 4px' }}
       onClick={handlePlay}
     >
-      <PlayArrowIcon />
+      {isPlaying && currentSongId === album.songs[0] ? (
+        <PauseIcon />
+      ) : (
+        <PlayArrowIcon />
+      )}
     </Button>
   );
 }
