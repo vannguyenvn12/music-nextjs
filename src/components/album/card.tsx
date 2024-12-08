@@ -50,7 +50,7 @@ export default function AlbumCard({ album }: { album: IAlbum }) {
           gutterBottom
           variant='h5'
           component='div'
-          sx={{ color: '#fff' }}
+          sx={{ color: '#fff', fontSize: 20 }}
         >
           {album.title}
         </Typography>

@@ -1,0 +1,11 @@
+.rhap_container {
+  background-color: #000;
+}
+
+.rhap_play-status--paused .rhap_progress-bar {
+  background-color: #fff;
+}
+
+.rhap_time {
+  color: #fff;
+}
