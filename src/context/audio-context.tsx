@@ -9,6 +9,8 @@ interface IAudioContext {
   setIsPlaying: (isPlaying: boolean) => void;
   currentSongId: string | undefined;
   setCurrentSongId: (currentSongId: string | undefined) => void;
+  currentAlbumId: string | undefined;
+  setCurrentAlbumId: (albumId: string | undefined) => void;
 }
 
 const AudioContext = createContext<IAudioContext>({
@@ -18,6 +20,8 @@ const AudioContext = createContext<IAudioContext>({
   setIsPlaying: () => {},
   currentSongId: undefined,
   setCurrentSongId: () => {},
+  currentAlbumId: undefined,
+  setCurrentAlbumId: () => {},
 });
 
 export default function AudioProvider({
@@ -28,6 +32,7 @@ export default function AudioProvider({
   const [audio, setAudio] = useState<string | undefined>();
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentSongId, setCurrentSongId] = useState<string | undefined>();
+  const [currentAlbumId, setCurrentAlbumId] = useState<string | undefined>();
 
   return (
     <AudioContext.Provider
@@ -38,6 +43,8 @@ export default function AudioProvider({
         setIsPlaying,
         currentSongId,
         setCurrentSongId,
+        currentAlbumId,
+        setCurrentAlbumId,
       }}
     >
       {children}

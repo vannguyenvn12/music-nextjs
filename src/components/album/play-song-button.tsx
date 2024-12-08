@@ -10,17 +10,29 @@ import { useAudioContext } from '@/context/audio-context';
 import PauseIcon from '@mui/icons-material/Pause';
 
 export default function PlaySongButton({ album }: { album: IAlbum }) {
-  const { setAudio, isPlaying, setIsPlaying, currentSongId, setCurrentSongId } =
-    useAudioContext();
+  const {
+    setAudio,
+    isPlaying,
+    setIsPlaying,
+    currentSongId,
+    setCurrentSongId,
+    currentAlbumId,
+    setCurrentAlbumId,
+  } = useAudioContext();
 
   const handlePlay = async () => {
     const firstSong = album.songs[0];
 
     if (!firstSong) return;
 
-    if (isPlaying && currentSongId === firstSong) {
+    if (
+      isPlaying &&
+      currentSongId === firstSong &&
+      currentAlbumId === album._id
+    ) {
       setIsPlaying(false);
       setCurrentSongId(undefined);
+      setCurrentAlbumId(undefined);
     } else {
       // Fetch API the get a song
       const data = await songApi.get(firstSong);
@@ -29,6 +41,7 @@ export default function PlaySongButton({ album }: { album: IAlbum }) {
       setAudio(audioUrl);
       setIsPlaying(true);
       setCurrentSongId(firstSong);
+      setCurrentAlbumId(album._id);
     }
   };
 
@@ -39,7 +52,9 @@ export default function PlaySongButton({ album }: { album: IAlbum }) {
       sx={{ borderRadius: '50%', padding: '14px 4px' }}
       onClick={handlePlay}
     >
-      {isPlaying && currentSongId === album.songs[0] ? (
+      {isPlaying &&
+      currentSongId === album.songs[0] &&
+      currentAlbumId === album._id ? (
         <PauseIcon />
       ) : (
         <PlayArrowIcon />
