@@ -8,8 +8,11 @@ import { generateAudioUrl } from '@/libs/common/generateUrl';
 import { useAudioContext } from '@/context/audio-context';
 
 import PauseIcon from '@mui/icons-material/Pause';
+import { useEffect, useState } from 'react';
 
 export default function PlaySongButton({ album }: { album: IAlbum }) {
+  const [selectedAlbum, setSelectedAlbum] = useState<IAlbum | null>(null);
+
   const {
     setAudio,
     isPlaying,
@@ -18,16 +21,15 @@ export default function PlaySongButton({ album }: { album: IAlbum }) {
     setCurrentSongId,
     currentAlbumId,
     setCurrentAlbumId,
+    songIndex,
+    setSongIndex,
+    setNumSongsOfAlbum,
   } = useAudioContext();
 
-  const handlePlay = async () => {
-    const firstSong = album.songs[0];
-
-    if (!firstSong) return;
-
+  const play = async (currentSong: string) => {
     if (
       isPlaying &&
-      currentSongId === firstSong &&
+      currentSongId === currentSong &&
       currentAlbumId === album._id
     ) {
       setIsPlaying(false);
@@ -35,15 +37,34 @@ export default function PlaySongButton({ album }: { album: IAlbum }) {
       setCurrentAlbumId(undefined);
     } else {
       // Fetch API the get a song
-      const data = await songApi.get(firstSong);
+      const data = await songApi.get(currentSong);
       const audioUrl = generateAudioUrl(data.data.audioFile);
 
       setAudio(audioUrl);
       setIsPlaying(true);
-      setCurrentSongId(firstSong);
+      setCurrentSongId(currentSong);
       setCurrentAlbumId(album._id);
     }
   };
+
+  const handlePlay = async () => {
+    setSelectedAlbum(album);
+    const firstSong = album.songs[songIndex];
+
+    if (!firstSong) return;
+    setNumSongsOfAlbum(album.songs.length);
+
+    if (selectedAlbum?._id !== album._id) setSongIndex(0);
+
+    await play(firstSong);
+  };
+
+  useEffect(() => {
+    (async () => {
+      if (!selectedAlbum) return;
+      await play(selectedAlbum.songs[songIndex]);
+    })();
+  }, [songIndex, selectedAlbum]);
 
   return (
     <Button
@@ -52,9 +73,7 @@ export default function PlaySongButton({ album }: { album: IAlbum }) {
       sx={{ borderRadius: '50%', padding: '14px 4px' }}
       onClick={handlePlay}
     >
-      {isPlaying &&
-      currentSongId === album.songs[0] &&
-      currentAlbumId === album._id ? (
+      {isPlaying && currentAlbumId === album._id ? (
         <PauseIcon />
       ) : (
         <PlayArrowIcon />

@@ -10,7 +10,8 @@ import { useAudioContext } from '@/context/audio-context';
 import H5AudioPlayer from 'react-h5-audio-player';
 
 export default function AudioFooter() {
-  const { audio, isPlaying, setIsPlaying } = useAudioContext();
+  const { audio, isPlaying, setIsPlaying, setSongIndex, numSongsOfAlbum } =
+    useAudioContext();
   const audioRef = useRef<H5AudioPlayer>(null);
 
   const [mounted, setMounted] = useState(false);
@@ -25,6 +26,22 @@ export default function AudioFooter() {
   }, []);
 
   if (!mounted) return null;
+
+  const handleNextSong = () => {
+    setSongIndex((currentIndex) => {
+      if (currentIndex >= numSongsOfAlbum - 1) return 0;
+
+      return currentIndex + 1;
+    });
+  };
+
+  const handlePrevSong = () => {
+    setSongIndex((currentIndex) => {
+      if (currentIndex < numSongsOfAlbum - 1) return numSongsOfAlbum - 1;
+
+      return currentIndex - 1;
+    });
+  };
 
   return (
     <Box
@@ -48,8 +65,11 @@ export default function AudioFooter() {
         autoPlay
         ref={audioRef}
         src={audio}
+        showSkipControls
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
+        onClickNext={handleNextSong}
+        onClickPrevious={handlePrevSong}
         volume={0}
       />
     </Box>
