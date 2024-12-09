@@ -1,0 +1,7 @@
+'use server';
+
+import { signIn } from '@/libs/auth/auth';
+
+export async function signInWithGithub() {
+  await signIn('github');
+}
