@@ -11,7 +11,10 @@ import Typography from '@mui/material/Typography';
 
 import GitHubIcon from '@mui/icons-material/GitHub';
 import { Card, SignInContainer } from '@/components/auth/StyledAuth';
-import { signInWithGithub } from '@/actions/auth/auth.action';
+import {
+  signInWithCredentials,
+  signInWithGithub,
+} from '@/actions/auth/auth.action';
 
 export default function SignInPage() {
   return (
@@ -28,6 +31,7 @@ export default function SignInPage() {
           </Typography>
           <Box
             component='form'
+            action={signInWithCredentials}
             noValidate
             sx={{
               display: 'flex',
@@ -37,13 +41,12 @@ export default function SignInPage() {
             }}
           >
             <FormControl>
-              <FormLabel htmlFor='email'>Email</FormLabel>
+              {/* <input type='hidden' name='redirectTo' value='/' /> */}
+              <FormLabel htmlFor='username'>Username</FormLabel>
               <TextField
-                id='email'
-                type='email'
-                name='email'
-                placeholder='your@email.com'
-                autoComplete='email'
+                id='username'
+                name='username'
+                placeholder='Your username'
                 autoFocus
                 required
                 fullWidth

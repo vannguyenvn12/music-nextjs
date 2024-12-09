@@ -1,8 +1,15 @@
+import { User } from 'next-auth';
+
 export interface IAuthSocialPayload {
   username: string;
   name: string;
   provider: string;
   profilePicture?: string;
+}
+
+export interface ISignInCredentialPayload {
+  username: string;
+  password: string;
 }
 
 export interface IUser {
@@ -21,6 +28,6 @@ export interface IAuthResponse {
   message: string;
   data: {
     accessToken: string;
-    user: IUser;
+    user: User;
   };
 }
