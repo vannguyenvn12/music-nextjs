@@ -3,5 +3,5 @@
 import { signIn } from '@/libs/auth/auth';
 
 export async function signInWithGithub() {
-  await signIn('github');
+  await signIn('github', { redirectTo: '/' });
 }

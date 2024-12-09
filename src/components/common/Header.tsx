@@ -13,6 +13,8 @@ import {
   alpha,
   styled,
 } from '@mui/material';
+import { signOut, useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 const Search = styled('div')(({ theme }) => ({
@@ -56,6 +58,10 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 }));
 
 export default function Header() {
+  const { data: session } = useSession();
+
+  const router = useRouter();
+
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
@@ -65,6 +71,8 @@ export default function Header() {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  console.log('check session', session);
 
   return (
     <AppBar
@@ -106,10 +114,19 @@ export default function Header() {
               'aria-labelledby': 'basic-button',
             }}
           >
-            <MenuItem onClick={handleClose}>Sign In</MenuItem>
-            <MenuItem onClick={handleClose}>Sign Up</MenuItem>
-            <MenuItem onClick={handleClose}>My account</MenuItem>
-            <MenuItem onClick={handleClose}>Logout</MenuItem>
+            {session?.user ? (
+              <div>
+                <MenuItem onClick={handleClose}>My account</MenuItem>
+                <MenuItem onClick={() => signOut()}>Logout</MenuItem>
+              </div>
+            ) : (
+              <div>
+                <MenuItem onClick={() => router.push('/sign-in')}>
+                  Sign In
+                </MenuItem>
+                <MenuItem onClick={handleClose}>Sign Up</MenuItem>
+              </div>
+            )}
           </Menu>
         </div>
       </Toolbar>

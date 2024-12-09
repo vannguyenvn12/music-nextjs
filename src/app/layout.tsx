@@ -4,6 +4,7 @@ import { Roboto } from 'next/font/google';
 import { ThemeProvider } from '@mui/material/styles';
 import theme from '../theme';
 import AudioProvider from '@/context/audio-context';
+import { SessionProvider } from 'next-auth/react';
 
 const roboto = Roboto({
   weight: ['300', '400', '500', '700'],
@@ -27,7 +28,9 @@ export default function RootLayout({
       <body className={roboto.variable}>
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
-            <AudioProvider>{children}</AudioProvider>
+            <SessionProvider>
+              <AudioProvider>{children}</AudioProvider>
+            </SessionProvider>
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>
