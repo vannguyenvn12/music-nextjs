@@ -7,10 +7,13 @@ import {
   Box,
   IconButton,
   InputBase,
+  Menu,
+  MenuItem,
   Toolbar,
   alpha,
   styled,
 } from '@mui/material';
+import { useState } from 'react';
 
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
@@ -53,6 +56,16 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 }));
 
 export default function Header() {
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
   return (
     <AppBar
       position='fixed'
@@ -73,9 +86,32 @@ export default function Header() {
         <IconButton color='inherit'>
           <Icons.NotificationsNone />
         </IconButton>
-        <IconButton color='inherit'>
-          <Icons.Person />
-        </IconButton>
+        <div>
+          <IconButton
+            color='inherit'
+            aria-controls={open ? 'basic-menu' : undefined}
+            aria-haspopup='true'
+            aria-expanded={open ? 'true' : undefined}
+            onClick={handleClick}
+          >
+            <Icons.Person />
+          </IconButton>
+
+          <Menu
+            id='basic-menu'
+            anchorEl={anchorEl}
+            open={open}
+            onClose={handleClose}
+            MenuListProps={{
+              'aria-labelledby': 'basic-button',
+            }}
+          >
+            <MenuItem onClick={handleClose}>Sign In</MenuItem>
+            <MenuItem onClick={handleClose}>Sign Up</MenuItem>
+            <MenuItem onClick={handleClose}>My account</MenuItem>
+            <MenuItem onClick={handleClose}>Logout</MenuItem>
+          </Menu>
+        </div>
       </Toolbar>
     </AppBar>
   );
