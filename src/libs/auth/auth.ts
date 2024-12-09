@@ -7,8 +7,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   callbacks: {
     async jwt({ token, user, trigger, account }) {
       if (trigger === 'signIn' || trigger === 'signUp') {
-        console.log('-------------');
-
         // Call API to sign up (sign in) a new user in the backend
         const data = await authApi.signInSocial({
           name: user.name!,

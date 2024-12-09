@@ -10,6 +10,11 @@ export interface IUser {
   username: string;
   role: string;
   profilePicture?: string;
+
+  // Only use for github
+  id: string;
+  email: string;
+  emailVerified: Date | null;
 }
 
 export interface IAuthResponse {
