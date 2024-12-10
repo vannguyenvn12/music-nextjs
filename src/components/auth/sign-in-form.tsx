@@ -3,7 +3,7 @@
 import { signInWithCredentials } from '@/actions/auth/auth.action';
 import { Box, FormControl, FormLabel, TextField } from '@mui/material';
 import { useActionState } from 'react';
-import SignInButton from './sign-in-button';
+import AuthButton from './auth-button';
 
 export default function SignInForm() {
   const [state, formAction] = useActionState(signInWithCredentials, {
@@ -53,7 +53,8 @@ export default function SignInForm() {
           variant='outlined'
         />
       </FormControl>
-      <SignInButton />
+
+      <AuthButton>Sign In</AuthButton>
     </Box>
   );
 }

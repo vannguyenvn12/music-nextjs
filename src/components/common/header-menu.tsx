@@ -52,7 +52,9 @@ export default function HeaderMenu({ session }: { session: Session | null }) {
               <MenuItem onClick={() => router.push('/sign-in')}>
                 Sign In
               </MenuItem>
-              <MenuItem onClick={handleClose}>Sign Up</MenuItem>
+              <MenuItem onClick={() => router.push('/sign-up')}>
+                Sign Up
+              </MenuItem>
             </div>
           )}
         </Menu>

@@ -2,6 +2,7 @@ import { authApi } from '@/apis/auth-api';
 import NextAuth, { User } from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import GitHub from 'next-auth/providers/github';
+import { IAuthResponse } from '../models/auth-model';
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -10,14 +11,27 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       // You can specify which fields should be submitted, by adding keys to the `credentials` object.
       // e.g. domain, username, password, 2FA token, etc.
       credentials: {
+        name: {},
         username: {},
         password: {},
       },
       authorize: async (credentials) => {
-        const user = await authApi.signIn({
-          username: credentials.username as string,
-          password: credentials.password as string,
-        });
+        let user: IAuthResponse | null = null;
+
+        if (credentials.name) {
+          user = await authApi.signUp({
+            name: credentials.name as string,
+            username: credentials.username as string,
+            password: credentials.password as string,
+          });
+
+          console.log('check user', user);
+        } else {
+          user = await authApi.signIn({
+            username: credentials.username as string,
+            password: credentials.password as string,
+          });
+        }
 
         if (user.message !== 'success') return null;
 

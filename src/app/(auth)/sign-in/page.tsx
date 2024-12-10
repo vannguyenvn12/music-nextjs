@@ -2,20 +2,15 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CssBaseline from '@mui/material/CssBaseline';
 import Divider from '@mui/material/Divider';
-import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
 import { signInWithGithub } from '@/actions/auth/auth.action';
 import { Card, SignInContainer } from '@/components/auth/styled-auth';
-import { auth } from '@/libs/auth/auth';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import SignInForm from '@/components/auth/sign-in-form';
+import Link from 'next/link';
 
 export default async function SignInPage() {
-  const session = await auth();
-
-  console.log('check session on server', session);
-
   return (
     <>
       <CssBaseline enableColorScheme />
@@ -45,11 +40,7 @@ export default async function SignInPage() {
 
             <Typography sx={{ textAlign: 'center' }}>
               Don&apos;t have an account?{' '}
-              <Link
-                href='/material-ui/getting-started/templates/sign-in/'
-                variant='body2'
-                sx={{ alignSelf: 'center' }}
-              >
+              <Link href='/sign-up' style={{ textDecoration: 'none' }}>
                 Sign up
               </Link>
             </Typography>

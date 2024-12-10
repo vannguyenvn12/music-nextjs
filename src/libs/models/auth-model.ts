@@ -7,7 +7,8 @@ export interface IAuthSocialPayload {
   profilePicture?: string;
 }
 
-export interface ISignInCredentialPayload {
+export interface IAuthCredentialPayload {
+  name?: string;
   username: string;
   password: string;
 }
