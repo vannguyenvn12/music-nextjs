@@ -1,16 +1,15 @@
 'use client';
 
 import { signInWithCredentials } from '@/actions/auth/auth.action';
-import { Box, Button, FormControl, FormLabel, TextField } from '@mui/material';
+import { Box, FormControl, FormLabel, TextField } from '@mui/material';
 import { useActionState } from 'react';
+import SignInButton from './sign-in-button';
 
 export default function SignInForm() {
   const [state, formAction] = useActionState(signInWithCredentials, {
     username: [''],
     password: [''],
   });
-
-  console.log('check state', state);
 
   return (
     <Box
@@ -54,9 +53,7 @@ export default function SignInForm() {
           variant='outlined'
         />
       </FormControl>
-      <Button type='submit' fullWidth variant='contained'>
-        Sign in
-      </Button>
+      <SignInButton />
     </Box>
   );
 }
