@@ -7,6 +7,7 @@ import { Box } from '@mui/material';
 import { generateNumber } from '@/libs/common/generateNumber';
 import { IAlbum } from '@/libs/models/album-model';
 import PlaySongButton from './play-song-button';
+import Link from 'next/link';
 
 export default function AlbumCard({ album }: { album: IAlbum }) {
   return (
@@ -43,8 +44,9 @@ export default function AlbumCard({ album }: { album: IAlbum }) {
         <Typography
           gutterBottom
           variant='h5'
-          component='div'
-          sx={{ color: '#fff', fontSize: 20 }}
+          component={Link}
+          href={`/album/${album._id}`}
+          sx={{ textDecoration: 'none', color: '#fff', fontSize: 20 }}
         >
           {album.title}
         </Typography>
