@@ -1,6 +1,5 @@
 import { albumApi } from '@/apis/album-api';
 import { convertToMinute } from '@/libs/common/convertToMinute';
-import { ISong } from '@/libs/models/song-model';
 import {
   AccessTime,
   Add,
@@ -19,6 +18,7 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import Image from 'next/image';
 
 export default async function AlbumPage({
   params,
@@ -29,22 +29,19 @@ export default async function AlbumPage({
 
   const album = await albumApi.get(slug);
 
-  console.log('check album', album);
+  console.log('check album', album.data.songs[0].coverImage);
 
   return (
     <Box sx={{ minHeight: '100vh', py: 4 }}>
       <Container maxWidth='lg'>
         <Stack direction='row' spacing={3} mb={4}>
-          <Box
-            component='img'
-            src='/placeholder.svg'
-            alt='Album cover'
-            sx={{
-              width: 232,
-              height: 232,
-              borderRadius: 2,
-            }}
+          <Image
+            src='http://localhost:5001/songs/cover-1731693089115-989688604.jpg'
+            alt='Placeholder'
+            width={232}
+            height={232}
           />
+
           <Box>
             <Typography variant='body2' color='text.secondary'>
               Album
@@ -102,7 +99,7 @@ export default async function AlbumPage({
             </Typography>
           </Stack>
           <List>
-            {(album.data.songs as ISong[]).map((song, index) => (
+            {album.data.songs.map((song, index) => (
               <ListItem
                 key={song._id}
                 sx={{
