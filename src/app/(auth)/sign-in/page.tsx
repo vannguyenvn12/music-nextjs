@@ -1,21 +1,15 @@
-import * as React from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CssBaseline from '@mui/material/CssBaseline';
 import Divider from '@mui/material/Divider';
-import FormLabel from '@mui/material/FormLabel';
-import FormControl from '@mui/material/FormControl';
 import Link from '@mui/material/Link';
-import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
-import GitHubIcon from '@mui/icons-material/GitHub';
-import { Card, SignInContainer } from '@/components/auth/StyledAuth';
-import {
-  signInWithCredentials,
-  signInWithGithub,
-} from '@/actions/auth/auth.action';
+import { signInWithGithub } from '@/actions/auth/auth.action';
+import { Card, SignInContainer } from '@/components/auth/styled-auth';
 import { auth } from '@/libs/auth/auth';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import SignInForm from '@/components/auth/sign-in-form';
 
 export default async function SignInPage() {
   const session = await auth();
@@ -34,47 +28,8 @@ export default async function SignInPage() {
           >
             Sign in
           </Typography>
-          <Box
-            component='form'
-            action={signInWithCredentials}
-            noValidate
-            sx={{
-              display: 'flex',
-              flexDirection: 'column',
-              width: '100%',
-              gap: 2,
-            }}
-          >
-            <FormControl>
-              <FormLabel htmlFor='username'>Username</FormLabel>
-              <TextField
-                id='username'
-                name='username'
-                placeholder='Your username'
-                autoFocus
-                required
-                fullWidth
-                variant='outlined'
-              />
-            </FormControl>
-            <FormControl>
-              <FormLabel htmlFor='password'>Password</FormLabel>
-              <TextField
-                name='password'
-                placeholder='••••••'
-                type='password'
-                id='password'
-                autoComplete='current-password'
-                autoFocus
-                required
-                fullWidth
-                variant='outlined'
-              />
-            </FormControl>
-            <Button type='submit' fullWidth variant='contained'>
-              Sign in
-            </Button>
-          </Box>
+          {/* Form */}
+          <SignInForm />
           <Divider>or</Divider>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <form action={signInWithGithub}>

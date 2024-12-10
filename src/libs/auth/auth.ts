@@ -14,8 +14,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: {},
       },
       authorize: async (credentials) => {
-        console.log('check credentials', credentials);
-
         const user = await authApi.signIn({
           username: credentials.username as string,
           password: credentials.password as string,
