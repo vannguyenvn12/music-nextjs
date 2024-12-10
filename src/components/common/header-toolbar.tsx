@@ -3,6 +3,7 @@
 import * as Icons from '@mui/icons-material';
 
 import { Box, IconButton, InputBase, alpha, styled } from '@mui/material';
+import Link from 'next/link';
 
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
@@ -47,7 +48,9 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 export default function HeaderToolbar() {
   return (
     <>
-      <Icons.Home />
+      <Link href='/' style={{ color: '#fff' }}>
+        <Icons.Home />
+      </Link>
       <Search>
         <SearchIconWrapper>
           <Icons.Search />

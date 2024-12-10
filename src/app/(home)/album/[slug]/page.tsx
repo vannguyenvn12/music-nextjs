@@ -1,15 +1,10 @@
 import { albumApi } from '@/apis/album-api';
+import PlaySongButtonAlbum from '@/components/album/play-song-button-album';
+import PlaySongButtonTop from '@/components/album/play-song-button-top';
 import { convertToMinute } from '@/libs/common/convertToMinute';
-import {
-  AccessTime,
-  Add,
-  MoreHoriz,
-  PlayArrow,
-  PlayCircle,
-} from '@mui/icons-material';
+import { AccessTime, Add, MoreHoriz } from '@mui/icons-material';
 import {
   Box,
-  Button,
   Container,
   IconButton,
   List,
@@ -55,21 +50,14 @@ export default async function AlbumPage({
                 mb: 2,
               }}
             >
-              {album.data.artistName}
+              {album.data.title}
             </Typography>
           </Box>
         </Stack>
 
         <Stack direction='row' spacing={2} alignItems='center' mb={4}>
-          <IconButton
-            sx={{
-              width: 56,
-              height: 56,
-              color: '#1ed760',
-            }}
-          >
-            <PlayCircle sx={{ fontSize: 56 }} />
-          </IconButton>
+          {/* Play Top */}
+          <PlaySongButtonTop album={album.data} />
           <IconButton>
             <Add />
           </IconButton>
@@ -132,13 +120,8 @@ export default async function AlbumPage({
                   }}
                 >
                   <span className='track-number'>{index++}</span>
-                  <Button
-                    className='play-icon'
-                    disableRipple
-                    sx={{ background: 'transparent', color: 'white' }}
-                  >
-                    <PlayArrow />
-                  </Button>
+                  {/* Button */}
+                  <PlaySongButtonAlbum song={song} album={album.data} />
                 </Typography>
                 <ListItemText
                   primary={song.title}
