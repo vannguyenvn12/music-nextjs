@@ -1,5 +1,6 @@
-'use client';
-
+import { albumApi } from '@/apis/album-api';
+import { convertToMinute } from '@/libs/common/convertToMinute';
+import { ISong } from '@/libs/models/song-model';
 import {
   AccessTime,
   Add,
@@ -19,20 +20,17 @@ import {
   Typography,
 } from '@mui/material';
 
-const songs = [
-  { id: 1, title: 'Ca Khúc Cuối', artist: 'Wxrdie', duration: '3:05' },
-  { id: 2, title: 'Thèn Chóa', artist: 'Wxrdie, KayC', duration: '4:04' },
-  {
-    id: 3,
-    title: 'Băng Qua Cầu Giấy',
-    artist: 'Wxrdie, RPT JasonDilla',
-    duration: '3:26',
-  },
-  { id: 4, title: 'Đến Thăm Anh Đi', artist: 'Wxrdie', duration: '4:22' },
-  { id: 5, title: 'Life Of A Hustler', artist: 'Wxrdie', duration: '3:45' },
-];
+export default async function AlbumPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const slug = (await params).slug;
 
-export default function MusicPlayer() {
+  const album = await albumApi.get(slug);
+
+  console.log('check album', album);
+
   return (
     <Box sx={{ minHeight: '100vh', py: 4 }}>
       <Container maxWidth='lg'>
@@ -60,7 +58,7 @@ export default function MusicPlayer() {
                 mb: 2,
               }}
             >
-              THE WXRDIES
+              {album.data.artistName}
             </Typography>
           </Box>
         </Stack>
@@ -104,9 +102,9 @@ export default function MusicPlayer() {
             </Typography>
           </Stack>
           <List>
-            {songs.map((song) => (
+            {(album.data.songs as ISong[]).map((song, index) => (
               <ListItem
-                key={song.id}
+                key={song._id}
                 sx={{
                   '&:hover': {
                     bgcolor: 'rgba(255,255,255,0.1)',
@@ -136,7 +134,7 @@ export default function MusicPlayer() {
                     },
                   }}
                 >
-                  <span className='track-number'>{song.id}</span>
+                  <span className='track-number'>{index++}</span>
                   <Button
                     className='play-icon'
                     disableRipple
@@ -147,7 +145,7 @@ export default function MusicPlayer() {
                 </Typography>
                 <ListItemText
                   primary={song.title}
-                  secondary={song.artist}
+                  secondary={album.data.artistName}
                   sx={{ flex: 1 }}
                 />
                 <Box
@@ -159,7 +157,7 @@ export default function MusicPlayer() {
                     gap: 1,
                   }}
                 >
-                  <Typography>{song.duration}</Typography>
+                  <Typography>{convertToMinute(song.duration)}</Typography>
                   <MoreHoriz
                     sx={{
                       opacity: 0,

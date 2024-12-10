@@ -27,7 +27,7 @@ export default function HomeLayout({
 
         {/* Main */}
         {children}
-
+        <Box sx={{ mb: 10 }}></Box>
         <AudioFooter />
       </Box>
     </Box>

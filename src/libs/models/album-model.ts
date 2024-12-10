@@ -1,7 +1,9 @@
+import { ISong } from './song-model';
+
 export interface IAlbum {
   _id: string;
   title: string;
-  songs: string[];
+  songs: string[] | ISong[];
   releaseDate: string;
   artistName: string;
   artistBio: string;
@@ -10,4 +12,9 @@ export interface IAlbum {
 export interface IAlbumsResponse {
   message: string;
   data: IAlbum[];
+}
+
+export interface IAlbumResponse {
+  message: string;
+  data: IAlbum;
 }
