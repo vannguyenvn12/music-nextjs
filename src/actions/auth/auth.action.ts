@@ -7,5 +7,9 @@ export async function signInWithGithub() {
 }
 
 export async function signInWithCredentials(formData: FormData) {
-  await signIn('credentials', formData);
+  await signIn('credentials', {
+    username: formData.get('username'),
+    password: formData.get('password'),
+    redirectTo: '/',
+  });
 }

@@ -15,8 +15,13 @@ import {
   signInWithCredentials,
   signInWithGithub,
 } from '@/actions/auth/auth.action';
+import { auth } from '@/libs/auth/auth';
 
-export default function SignInPage() {
+export default async function SignInPage() {
+  const session = await auth();
+
+  console.log('check session on server', session);
+
   return (
     <>
       <CssBaseline enableColorScheme />
@@ -41,7 +46,6 @@ export default function SignInPage() {
             }}
           >
             <FormControl>
-              {/* <input type='hidden' name='redirectTo' value='/' /> */}
               <FormLabel htmlFor='username'>Username</FormLabel>
               <TextField
                 id='username'
