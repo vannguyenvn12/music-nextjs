@@ -9,11 +9,10 @@ import { useAudioContext } from '@/context/audio-context';
 
 import PauseIcon from '@mui/icons-material/Pause';
 import { useEffect, useState } from 'react';
-import RequireLoginModal from '../auth/require-login-modal';
-import useRequireLogin from '@/libs/hooks/require-login';
+import { useRequireLoginContext } from '@/context/require-login-context';
 
 export default function PlaySongButton({ album }: { album: IAlbum }) {
-  const { open, handleClose, isRequire } = useRequireLogin();
+  const { isRequire } = useRequireLoginContext();
 
   const [selectedAlbum, setSelectedAlbum] = useState<IAlbum | null>(null);
 
@@ -52,19 +51,17 @@ export default function PlaySongButton({ album }: { album: IAlbum }) {
   };
 
   const handlePlay = async () => {
-    const isAuthenticated = isRequire();
+    isRequire(async () => {
+      setSelectedAlbum(album);
+      const firstSong = album.songs[songIndex];
 
-    if (!isAuthenticated) return;
+      if (!firstSong) return;
+      setNumSongsOfAlbum(album.songs.length);
 
-    setSelectedAlbum(album);
-    const firstSong = album.songs[songIndex];
+      if (selectedAlbum?._id !== album._id) setSongIndex(0);
 
-    if (!firstSong) return;
-    setNumSongsOfAlbum(album.songs.length);
-
-    if (selectedAlbum?._id !== album._id) setSongIndex(0);
-
-    await play(firstSong);
+      await play(firstSong);
+    });
   };
 
   useEffect(() => {
@@ -88,8 +85,6 @@ export default function PlaySongButton({ album }: { album: IAlbum }) {
           <PlayArrowIcon />
         )}
       </Button>
-
-      <RequireLoginModal open={open} handleClose={handleClose} />
     </>
   );
 }
