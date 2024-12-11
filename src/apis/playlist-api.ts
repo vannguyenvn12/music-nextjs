@@ -1,6 +1,7 @@
 import {
   IPlaylistPayload,
   IPlaylistResponse,
+  IPlaylistsResponse,
 } from '@/libs/models/playlist-model';
 import { fetchClient } from './fetchClient';
 
@@ -10,6 +11,14 @@ export const playlistApi = {
       'POST',
       '/playlists',
       data,
+      accessToken
+    );
+  },
+  getMyPlaylists(accessToken: string) {
+    return fetchClient<IPlaylistsResponse>(
+      'GET',
+      '/playlists/me',
+      undefined,
       accessToken
     );
   },

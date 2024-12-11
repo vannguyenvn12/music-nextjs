@@ -6,6 +6,9 @@ export interface IPlaylist {
   description: string;
   creator: {
     _id: string;
+    username?: string;
+    name?: string;
+    role?: string;
   };
   songs: ISong[];
   isPublic: boolean;
@@ -14,6 +17,11 @@ export interface IPlaylist {
 export interface IPlaylistResponse {
   message: string;
   data: IPlaylist;
+}
+
+export interface IPlaylistsResponse {
+  message: string;
+  data: IPlaylist[];
 }
 
 export interface IPlaylistPayload {
