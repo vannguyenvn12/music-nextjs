@@ -2,6 +2,7 @@ import { Box, Typography } from '@mui/material';
 import LyricsIcon from '@mui/icons-material/Lyrics';
 import { playlistApi } from '@/apis/playlist-api';
 import { auth } from '@/libs/auth/auth';
+import Link from 'next/link';
 
 export default async function PlaylistList() {
   const session = await auth();
@@ -26,7 +27,13 @@ export default async function PlaylistList() {
           key={playlist._id}
         >
           <LyricsIcon />
-          <Typography sx={{ color: '#1ed760' }}>{playlist.title}</Typography>
+          <Typography
+            component={Link}
+            href={`/playlist/${playlist._id}`}
+            sx={{ color: '#1ed760', textDecoration: 'none' }}
+          >
+            {playlist.title}
+          </Typography>
         </Box>
       ))}
     </>
