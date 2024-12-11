@@ -11,8 +11,6 @@ export default async function PlaylistList() {
 
   const data = await playlistApi.getMyPlaylists(session?.accessToken);
 
-  console.log('check data', data);
-
   return (
     <>
       {data.data.map((playlist) => (

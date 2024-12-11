@@ -1,8 +1,9 @@
 'use client';
 
 import { MoreHoriz } from '@mui/icons-material';
-import { Button, MenuItem, Popover } from '@mui/material';
+import { Button, Popover } from '@mui/material';
 import { useState } from 'react';
+import AddToPlaylistButton from '../playlist/add-to-playlist-button';
 
 export default function MoreButton() {
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
@@ -49,7 +50,7 @@ export default function MoreButton() {
           horizontal: 'right',
         }}
       >
-        <MenuItem>Add to playlist</MenuItem>
+        <AddToPlaylistButton />
       </Popover>
     </div>
   );
