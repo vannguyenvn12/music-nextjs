@@ -5,7 +5,12 @@ import {
 import { fetchClient } from './fetchClient';
 
 export const playlistApi = {
-  create(data: IPlaylistPayload) {
-    return fetchClient<IPlaylistResponse>('POST', '/playlists', data);
+  create(data: IPlaylistPayload, accessToken: string) {
+    return fetchClient<IPlaylistResponse>(
+      'POST',
+      '/playlists',
+      data,
+      accessToken
+    );
   },
 };

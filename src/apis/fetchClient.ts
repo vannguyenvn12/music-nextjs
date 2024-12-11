@@ -3,7 +3,8 @@ type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
 export async function fetchClient<T>(
   method: HttpMethod,
   url: string,
-  data?: unknown
+  data?: unknown,
+  accessToken?: string
 ) {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1${url}`,
@@ -11,6 +12,7 @@ export async function fetchClient<T>(
       method,
       headers: {
         'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify(data),
     }
