@@ -8,29 +8,28 @@ import { fetchClient } from './fetchClient';
 
 export const playlistApi = {
   create(data: IPlaylistPayload, accessToken: string) {
-    return fetchClient<IPlaylistResponse>(
-      'POST',
-      '/playlists',
+    return fetchClient<IPlaylistResponse>({
+      method: 'POST',
+      url: '/playlists',
       data,
-      accessToken
-    );
+      accessToken,
+    });
   },
   getMyPlaylists(accessToken: string) {
-    return fetchClient<IPlaylistsResponse>(
-      'GET',
-      '/playlists/me',
-      undefined,
-      accessToken
-    );
+    return fetchClient<IPlaylistsResponse>({
+      method: 'GET',
+      url: '/playlists/me',
+      accessToken,
+    });
   },
   addSong(data: IAddSongToPlaylistPayload, accessToken: string) {
-    return fetchClient<IPlaylistsResponse>(
-      'POST',
-      `/playlists/${data.playlistId}/songs`,
-      {
+    return fetchClient<IPlaylistsResponse>({
+      method: 'POST',
+      url: `/playlists/${data.playlistId}/songs`,
+      data: {
         songIds: data.songIds,
       },
-      accessToken
-    );
+      accessToken,
+    });
   },
 };

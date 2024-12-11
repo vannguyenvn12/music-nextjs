@@ -3,6 +3,6 @@ import { fetchClient } from './fetchClient';
 
 export const songApi = {
   get(id: string) {
-    return fetchClient<ISongResponse>('GET', `/songs/${id}`);
+    return fetchClient<ISongResponse>({ method: 'GET', url: `/songs/${id}` });
   },
 };

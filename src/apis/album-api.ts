@@ -3,9 +3,13 @@ import { fetchClient } from './fetchClient';
 
 export const albumApi = {
   getAll() {
-    return fetchClient<IAlbumsResponse>('GET', '/albums');
+    return fetchClient<IAlbumsResponse>({
+      method: 'GET',
+      url: '/albums',
+      tags: ['albums'],
+    });
   },
   get(id: string) {
-    return fetchClient<IAlbumResponse>('GET', `/albums/${id}`);
+    return fetchClient<IAlbumResponse>({ method: 'GET', url: `/albums/${id}` });
   },
 };
