@@ -1,3 +1,4 @@
+import { createPlaylist } from '@/actions/playlist/playlist';
 import { Button, TextField } from '@mui/material';
 import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
@@ -41,21 +42,30 @@ export default function AddPlaylistModal({
           >
             Create a new playlist
           </Typography>
-          <Box component='form' noValidate autoComplete='off'>
+          <Box
+            component='form'
+            noValidate
+            autoComplete='off'
+            action={createPlaylist}
+          >
             <TextField
+              name='title'
               label='Title'
               variant='filled'
               fullWidth
               sx={{ mb: 2 }}
             />
             <TextField
+              name='description'
               label='Description'
               variant='filled'
               fullWidth
               sx={{ mb: 2 }}
             />
 
-            <Button variant='contained'>Create</Button>
+            <Button type='submit' variant='contained'>
+              Create
+            </Button>
           </Box>
         </Box>
       </Modal>
