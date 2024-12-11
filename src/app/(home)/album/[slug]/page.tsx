@@ -16,6 +16,14 @@ import {
 } from '@mui/material';
 import Image from 'next/image';
 
+export async function generateStaticParams() {
+  const albums = await albumApi.getAll();
+
+  return albums.data.slice(0, 3).map((album) => ({
+    slug: album._id,
+  }));
+}
+
 export default async function AlbumPage({
   params,
 }: {
@@ -24,8 +32,6 @@ export default async function AlbumPage({
   const slug = (await params).slug;
 
   const album = await albumApi.get(slug);
-
-  console.log('check album', album.data.songs[0].coverImage);
 
   return (
     <Box sx={{ minHeight: '100vh', py: 4 }}>
