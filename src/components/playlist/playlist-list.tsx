@@ -1,19 +1,32 @@
+'use client';
+
 import { Box, Typography } from '@mui/material';
 import LyricsIcon from '@mui/icons-material/Lyrics';
 import { playlistApi } from '@/apis/playlist-api';
-import { auth } from '@/libs/auth/auth';
 import Link from 'next/link';
+import { useSession } from 'next-auth/react';
+import { useEffect, useState } from 'react';
+import { IPlaylist } from '@/libs/models/playlist-model';
 
-export default async function PlaylistList() {
-  const session = await auth();
+export default function PlaylistList() {
+  const [playlists, setPlaylists] = useState<IPlaylist[]>([]);
+  const { data: session } = useSession();
+
+  useEffect(() => {
+    fetchPlaylists();
+  }, []);
 
   if (!session?.accessToken) return null;
 
-  const data = await playlistApi.getMyPlaylists(session?.accessToken);
+  const fetchPlaylists = async () => {
+    const data = await playlistApi.getMyPlaylists(session?.accessToken);
+
+    setPlaylists(data.data);
+  };
 
   return (
     <>
-      {data.data.map((playlist) => (
+      {playlists.map((playlist) => (
         <Box
           sx={{
             display: 'flex',
