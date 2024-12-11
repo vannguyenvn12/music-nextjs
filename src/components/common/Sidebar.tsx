@@ -2,6 +2,7 @@
 
 import * as Icons from '@mui/icons-material';
 import { Box, Drawer, IconButton, Toolbar, Typography } from '@mui/material';
+import AddPlaylistButton from '../playlist/add-playlist-button';
 
 const drawerWidth = 240;
 
@@ -34,9 +35,8 @@ export default function Sidebar() {
             <Icons.LibraryMusic />
             <Typography variant='subtitle1'>Your Library</Typography>
           </Box>
-          <IconButton color='inherit' size='small'>
-            <Icons.Add />
-          </IconButton>
+          {/* Add Playlist button */}
+          <AddPlaylistButton />
           <IconButton color='inherit' size='small'>
             <Icons.ArrowForward />
           </IconButton>
