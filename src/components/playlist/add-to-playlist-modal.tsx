@@ -11,7 +11,10 @@ import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
 import Typography from '@mui/material/Typography';
 import SubmitPlaylist from './submit-playlist';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { playlistApi } from '@/apis/playlist-api';
+import { useSession } from 'next-auth/react';
+import { IPlaylist } from '@/libs/models/playlist-model';
 
 const style = {
   position: 'absolute',
@@ -34,11 +37,27 @@ export default function AddToPlaylistModal({
   open,
   setOpen,
 }: IAddPlaylistModalProps) {
-  const [age, setAge] = useState('');
+  const session = useSession();
+  const [playlists, setPlaylists] = useState<IPlaylist[]>([]);
+  const [selectedPlaylistId, setSelectedPlaylistId] = useState('');
 
   const handleChange = (event: SelectChangeEvent) => {
-    setAge(event.target.value as string);
+    setSelectedPlaylistId(event.target.value as string);
   };
+
+  const fetchMyPlaylist = async () => {
+    if (!session.data?.accessToken) return;
+
+    const data = await playlistApi.getMyPlaylists(session.data?.accessToken);
+
+    setPlaylists(data.data);
+  };
+
+  useEffect(() => {
+    fetchMyPlaylist();
+  }, []);
+
+  console.log('check playlists', playlists);
 
   return (
     <div>
@@ -59,17 +78,19 @@ export default function AddToPlaylistModal({
           </Typography>
           <Box component='form' noValidate autoComplete='off'>
             <FormControl fullWidth sx={{ mb: 2 }}>
-              <InputLabel id='demo-simple-select-label'>Age</InputLabel>
+              <InputLabel id='demo-simple-select-label'>Playlist</InputLabel>
               <Select
                 labelId='demo-simple-select-label'
                 id='demo-simple-select'
-                value={age}
-                label='Age'
+                value={selectedPlaylistId}
+                label='Playlist'
                 onChange={handleChange}
               >
-                <MenuItem value={10}>Ten</MenuItem>
-                <MenuItem value={20}>Twenty</MenuItem>
-                <MenuItem value={30}>Thirty</MenuItem>
+                {playlists.map((playlist) => (
+                  <MenuItem key={playlist._id} value={playlist._id}>
+                    {playlist.title}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
 
