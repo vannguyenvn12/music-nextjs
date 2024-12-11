@@ -2,12 +2,36 @@
 
 import { playlistApi } from '@/apis/playlist-api';
 import { auth } from '@/libs/auth/auth';
+import { playlistSchema } from '@/libs/schema/playlist.schema';
 
-export async function createPlaylist(formData: FormData) {
+export async function createPlaylist(prevState: unknown, formData: FormData) {
   const session = await auth();
 
   const title = formData.get('title');
   const description = formData.get('description');
+
+  const validatedFields = playlistSchema.safeParse({
+    title,
+    description,
+  });
+
+  // Return early if the form data is invalid
+  if (!validatedFields.success) {
+    const error = validatedFields.error.flatten().fieldErrors;
+
+    return {
+      ...error,
+      _error: [''],
+    };
+  }
+
+  if (!session?.accessToken) {
+    return {
+      title: [''],
+      description: [''],
+      _error: ['Please login'],
+    };
+  }
 
   if (!title || !description || !session?.accessToken) return;
 

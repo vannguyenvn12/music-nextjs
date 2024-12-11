@@ -1,8 +1,11 @@
+'use client';
+
 import { createPlaylist } from '@/actions/playlist/playlist';
 import { Button, TextField } from '@mui/material';
 import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
 import Typography from '@mui/material/Typography';
+import { useActionState } from 'react';
 
 const style = {
   position: 'absolute',
@@ -25,6 +28,12 @@ export default function AddPlaylistModal({
   open,
   setOpen,
 }: IAddPlaylistModalProps) {
+  const [state, formAction] = useActionState(createPlaylist, {
+    title: [''],
+    description: [''],
+    _error: [''],
+  });
+
   return (
     <div>
       <Modal
@@ -46,9 +55,11 @@ export default function AddPlaylistModal({
             component='form'
             noValidate
             autoComplete='off'
-            action={createPlaylist}
+            action={formAction}
           >
             <TextField
+              error={Boolean(state?.title?.[0])}
+              helperText={state?.title?.[0]}
               name='title'
               label='Title'
               variant='filled'
@@ -56,12 +67,16 @@ export default function AddPlaylistModal({
               sx={{ mb: 2 }}
             />
             <TextField
+              error={Boolean(state?.description?.[0])}
+              helperText={state?.description?.[0]}
               name='description'
               label='Description'
               variant='filled'
               fullWidth
               sx={{ mb: 2 }}
             />
+
+            <Typography color='error'>{state?._error?.[0]}</Typography>
 
             <Button type='submit' variant='contained'>
               Create
