@@ -1,7 +1,7 @@
 'use client';
 
 import RequireLoginModal from '@/components/auth/require-login-modal';
-import { Session } from 'next-auth';
+import { useSession } from 'next-auth/react';
 import { createContext, useContext, useState } from 'react';
 
 interface IRequireLoginContext {
@@ -14,11 +14,11 @@ const RequireLoginContext = createContext<IRequireLoginContext>({
 
 export default function RequireLoginProvider({
   children,
-  session,
 }: {
   children: React.ReactNode;
-  session: Session | null;
 }) {
+  const { data: session } = useSession();
+
   const [open, setOpen] = useState(false);
   const handleClose = () => setOpen(false);
 

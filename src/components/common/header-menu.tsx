@@ -1,13 +1,14 @@
 'use client';
 
 import { IconButton, Menu, MenuItem } from '@mui/material';
-import { signOut } from 'next-auth/react';
+import { signOut, useSession } from 'next-auth/react';
 import { useState } from 'react';
 import * as Icons from '@mui/icons-material';
-import { Session } from 'next-auth';
 import { useRouter } from 'next/navigation';
 
-export default function HeaderMenu({ session }: { session: Session | null }) {
+export default function HeaderMenu() {
+  const { data: session } = useSession();
+
   const router = useRouter();
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);

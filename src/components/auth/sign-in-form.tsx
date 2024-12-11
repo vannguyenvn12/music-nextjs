@@ -2,14 +2,19 @@
 
 import { signInWithCredentials } from '@/actions/auth/auth.action';
 import { Box, FormControl, FormLabel, TextField } from '@mui/material';
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import AuthButton from './auth-button';
 
 export default function SignInForm() {
   const [state, formAction] = useActionState(signInWithCredentials, {
+    _isSuccess: false,
     username: [''],
     password: [''],
   });
+
+  useEffect(() => {
+    if (state._isSuccess) location.href = '/';
+  }, [state]);
 
   return (
     <Box

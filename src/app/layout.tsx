@@ -6,7 +6,6 @@ import theme from '../theme';
 import AudioProvider from '@/context/audio-context';
 import { SessionProvider } from 'next-auth/react';
 import RequireLoginProvider from '@/context/require-login-context';
-import { auth } from '@/libs/auth/auth';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './toast.css';
@@ -28,15 +27,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const session = await auth();
-
   return (
     <html lang='en'>
       <body className={roboto.variable}>
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
             <SessionProvider>
-              <RequireLoginProvider session={session}>
+              <RequireLoginProvider>
                 <AudioProvider>{children}</AudioProvider>
               </RequireLoginProvider>
             </SessionProvider>

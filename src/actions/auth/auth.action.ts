@@ -17,14 +17,33 @@ export async function signInWithCredentials(
   });
 
   if (!validatedFields.success) {
-    return validatedFields.error.flatten().fieldErrors;
+    const result = validatedFields.error.flatten().fieldErrors;
+    return {
+      _isSuccess: false,
+      ...result,
+    };
   }
 
-  await signIn('credentials', {
-    username: formData.get('username'),
-    password: formData.get('password'),
-    redirectTo: '/',
-  });
+  try {
+    await signIn('credentials', {
+      username: formData.get('username'),
+      password: formData.get('password'),
+      redirect: false,
+    });
+
+    return {
+      _isSuccess: true,
+      username: [''],
+      password: [''],
+    };
+  } catch (error: unknown) {
+    console.log('check error', error);
+    return {
+      _isSuccess: false,
+      username: [''],
+      password: [''],
+    };
+  }
 }
 
 export async function signUpWithCredentials(
