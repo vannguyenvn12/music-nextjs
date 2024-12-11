@@ -7,6 +7,9 @@ import AudioProvider from '@/context/audio-context';
 import { SessionProvider } from 'next-auth/react';
 import RequireLoginProvider from '@/context/require-login-context';
 import { auth } from '@/libs/auth/auth';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import './toast.css';
 
 const roboto = Roboto({
   weight: ['300', '400', '500', '700'],
@@ -37,6 +40,7 @@ export default async function RootLayout({
                 <AudioProvider>{children}</AudioProvider>
               </RequireLoginProvider>
             </SessionProvider>
+            <ToastContainer />
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>

@@ -2,7 +2,10 @@
 
 import { playlistApi } from '@/apis/playlist-api';
 import { auth } from '@/libs/auth/auth';
-import { playlistSchema } from '@/libs/schema/playlist.schema';
+import {
+  addToPlaylistSchema,
+  playlistSchema,
+} from '@/libs/schema/playlist.schema';
 
 export async function createPlaylist(prevState: unknown, formData: FormData) {
   const session = await auth();
@@ -54,13 +57,19 @@ export async function createPlaylist(prevState: unknown, formData: FormData) {
   }
 }
 
-export async function addSong(formData: FormData) {
+export async function addSong(prevState: unknown, formData: FormData) {
   const session = await auth();
 
   const playlistId = formData.get('playlistId');
   const songId = formData.get('songId');
 
-  console.log({ playlistId, songId });
+  const validatedFields = addToPlaylistSchema.safeParse({
+    playlistId,
+  });
+
+  if (!validatedFields.success) {
+    return validatedFields.error.flatten().fieldErrors;
+  }
 
   if (!playlistId || !songId || !session?.accessToken) return;
 

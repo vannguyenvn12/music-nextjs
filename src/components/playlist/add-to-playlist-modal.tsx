@@ -2,6 +2,7 @@
 
 import {
   FormControl,
+  FormHelperText,
   InputLabel,
   MenuItem,
   Select,
@@ -11,12 +12,13 @@ import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
 import Typography from '@mui/material/Typography';
 import SubmitPlaylist from './submit-playlist';
-import { useEffect, useState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { playlistApi } from '@/apis/playlist-api';
 import { useSession } from 'next-auth/react';
 import { IPlaylist } from '@/libs/models/playlist-model';
 import { addSong } from '@/actions/playlist/playlist';
 import { ISong } from '@/libs/models/song-model';
+import { toast } from 'react-toastify';
 
 const style = {
   position: 'absolute',
@@ -41,6 +43,8 @@ export default function AddToPlaylistModal({
   setOpen,
   song,
 }: IAddPlaylistModalProps) {
+  const [state, formAction] = useActionState(addSong, { playlistId: [''] });
+
   const session = useSession();
   const [playlists, setPlaylists] = useState<IPlaylist[]>([]);
 
@@ -56,7 +60,12 @@ export default function AddToPlaylistModal({
     fetchMyPlaylist();
   }, []);
 
-  console.log('check playlists', playlists);
+  useEffect(() => {
+    if (!state) {
+      setOpen(false);
+      toast.success('Add to playlist successfully!');
+    }
+  }, [state]);
 
   return (
     <div>
@@ -75,8 +84,17 @@ export default function AddToPlaylistModal({
           >
             Add to playlist
           </Typography>
-          <Box component='form' action={addSong} noValidate autoComplete='off'>
-            <FormControl fullWidth sx={{ mb: 2 }}>
+          <Box
+            component='form'
+            action={formAction}
+            noValidate
+            autoComplete='off'
+          >
+            <FormControl
+              fullWidth
+              sx={{ mb: 2 }}
+              error={Boolean(state?.playlistId?.[0])}
+            >
               <InputLabel id='demo-simple-select-label'>Playlist</InputLabel>
               <Select
                 labelId='demo-simple-select-label'
@@ -91,6 +109,9 @@ export default function AddToPlaylistModal({
                   </MenuItem>
                 ))}
               </Select>
+              {state?.playlistId?.[0] && (
+                <FormHelperText>{state?.playlistId?.[0]}</FormHelperText>
+              )}
             </FormControl>
 
             <TextField type='hidden' name='songId' value={song._id}></TextField>
