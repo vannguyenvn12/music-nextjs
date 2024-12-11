@@ -6,7 +6,10 @@ export const albumApi = {
     return fetchClient<IAlbumsResponse>({
       method: 'GET',
       url: '/albums',
-      tags: ['albums'],
+      next: {
+        tags: ['albums'],
+        revalidate: 3600,
+      },
     });
   },
   get(id: string) {

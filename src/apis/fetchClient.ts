@@ -5,7 +5,7 @@ interface IFetchClient {
   url: string;
   data?: unknown;
   accessToken?: string;
-  tags?: string[];
+  next?: NextFetchRequestConfig;
 }
 
 export async function fetchClient<T>({
@@ -13,7 +13,7 @@ export async function fetchClient<T>({
   url,
   data,
   accessToken,
-  tags,
+  next,
 }: IFetchClient) {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1${url}`,
@@ -24,7 +24,7 @@ export async function fetchClient<T>({
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify(data),
-      next: { tags },
+      next,
     }
   );
 
