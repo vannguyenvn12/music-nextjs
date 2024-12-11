@@ -53,3 +53,22 @@ export async function createPlaylist(prevState: unknown, formData: FormData) {
     };
   }
 }
+
+export async function addSong(formData: FormData) {
+  const session = await auth();
+
+  const playlistId = formData.get('playlistId');
+  const songId = formData.get('songId');
+
+  console.log({ playlistId, songId });
+
+  if (!playlistId || !songId || !session?.accessToken) return;
+
+  await playlistApi.addSong(
+    {
+      playlistId: playlistId.toString(),
+      songIds: [songId.toString()],
+    },
+    session.accessToken
+  );
+}

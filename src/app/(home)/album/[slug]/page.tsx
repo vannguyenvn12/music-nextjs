@@ -140,7 +140,7 @@ export default async function AlbumPage({
                 >
                   <Typography>{convertToMinute(song.duration)}</Typography>
                   {/* More Button */}
-                  <MoreButton />
+                  <MoreButton song={song} />
                 </Box>
               </ListItem>
             ))}

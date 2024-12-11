@@ -4,8 +4,9 @@ import { MoreHoriz } from '@mui/icons-material';
 import { Button, Popover } from '@mui/material';
 import { useState } from 'react';
 import AddToPlaylistButton from '../playlist/add-to-playlist-button';
+import { ISong } from '@/libs/models/song-model';
 
-export default function MoreButton() {
+export default function MoreButton({ song }: { song: ISong }) {
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -50,7 +51,7 @@ export default function MoreButton() {
           horizontal: 'right',
         }}
       >
-        <AddToPlaylistButton />
+        <AddToPlaylistButton song={song} />
       </Popover>
     </div>
   );

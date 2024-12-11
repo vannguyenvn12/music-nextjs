@@ -1,4 +1,5 @@
 import {
+  IAddSongToPlaylistPayload,
   IPlaylistPayload,
   IPlaylistResponse,
   IPlaylistsResponse,
@@ -19,6 +20,16 @@ export const playlistApi = {
       'GET',
       '/playlists/me',
       undefined,
+      accessToken
+    );
+  },
+  addSong(data: IAddSongToPlaylistPayload, accessToken: string) {
+    return fetchClient<IPlaylistsResponse>(
+      'POST',
+      `/playlists/${data.playlistId}/songs`,
+      {
+        songIds: data.songIds,
+      },
       accessToken
     );
   },

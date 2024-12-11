@@ -81,7 +81,7 @@ export default function AddPlaylistModal({
               <Typography color='error'>{state?._error?.[0]}</Typography>
             )}
 
-            <SubmitPlaylist />
+            <SubmitPlaylist>Create</SubmitPlaylist>
           </Box>
         </Box>
       </Modal>

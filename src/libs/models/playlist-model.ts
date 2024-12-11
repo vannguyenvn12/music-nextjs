@@ -28,3 +28,8 @@ export interface IPlaylistPayload {
   title: string;
   description: string;
 }
+
+export interface IAddSongToPlaylistPayload {
+  playlistId: string;
+  songIds: string[];
+}

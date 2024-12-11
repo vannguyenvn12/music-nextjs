@@ -5,7 +5,7 @@ import {
   InputLabel,
   MenuItem,
   Select,
-  SelectChangeEvent,
+  TextField,
 } from '@mui/material';
 import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
@@ -15,6 +15,8 @@ import { useEffect, useState } from 'react';
 import { playlistApi } from '@/apis/playlist-api';
 import { useSession } from 'next-auth/react';
 import { IPlaylist } from '@/libs/models/playlist-model';
+import { addSong } from '@/actions/playlist/playlist';
+import { ISong } from '@/libs/models/song-model';
 
 const style = {
   position: 'absolute',
@@ -31,19 +33,16 @@ const style = {
 interface IAddPlaylistModalProps {
   open: boolean;
   setOpen: (open: boolean) => void;
+  song: ISong;
 }
 
 export default function AddToPlaylistModal({
   open,
   setOpen,
+  song,
 }: IAddPlaylistModalProps) {
   const session = useSession();
   const [playlists, setPlaylists] = useState<IPlaylist[]>([]);
-  const [selectedPlaylistId, setSelectedPlaylistId] = useState('');
-
-  const handleChange = (event: SelectChangeEvent) => {
-    setSelectedPlaylistId(event.target.value as string);
-  };
 
   const fetchMyPlaylist = async () => {
     if (!session.data?.accessToken) return;
@@ -76,15 +75,15 @@ export default function AddToPlaylistModal({
           >
             Add to playlist
           </Typography>
-          <Box component='form' noValidate autoComplete='off'>
+          <Box component='form' action={addSong} noValidate autoComplete='off'>
             <FormControl fullWidth sx={{ mb: 2 }}>
               <InputLabel id='demo-simple-select-label'>Playlist</InputLabel>
               <Select
                 labelId='demo-simple-select-label'
                 id='demo-simple-select'
-                value={selectedPlaylistId}
                 label='Playlist'
-                onChange={handleChange}
+                name='playlistId'
+                defaultValue=''
               >
                 {playlists.map((playlist) => (
                   <MenuItem key={playlist._id} value={playlist._id}>
@@ -94,7 +93,9 @@ export default function AddToPlaylistModal({
               </Select>
             </FormControl>
 
-            <SubmitPlaylist />
+            <TextField type='hidden' name='songId' value={song._id}></TextField>
+
+            <SubmitPlaylist>Add</SubmitPlaylist>
           </Box>
         </Box>
       </Modal>
