@@ -1,11 +1,12 @@
 'use client';
 
 import { createPlaylist } from '@/actions/playlist/playlist';
-import { Button, TextField } from '@mui/material';
+import { TextField } from '@mui/material';
 import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
 import Typography from '@mui/material/Typography';
 import { useActionState } from 'react';
+import SubmitPlaylist from './submit-playlist';
 
 const style = {
   position: 'absolute',
@@ -76,11 +77,11 @@ export default function AddPlaylistModal({
               sx={{ mb: 2 }}
             />
 
-            <Typography color='error'>{state?._error?.[0]}</Typography>
+            {state?._error?.[0] && (
+              <Typography color='error'>{state?._error?.[0]}</Typography>
+            )}
 
-            <Button type='submit' variant='contained'>
-              Create
-            </Button>
+            <SubmitPlaylist />
           </Box>
         </Box>
       </Modal>

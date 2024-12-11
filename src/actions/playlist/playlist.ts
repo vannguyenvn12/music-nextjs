@@ -35,13 +35,21 @@ export async function createPlaylist(prevState: unknown, formData: FormData) {
 
   if (!title || !description || !session?.accessToken) return;
 
-  const data = await playlistApi.create(
-    {
-      title: title.toString(),
-      description: description.toString(),
-    },
-    session?.accessToken
-  );
+  try {
+    await playlistApi.create(
+      {
+        title: title.toString(),
+        description: description.toString(),
+      },
+      session?.accessToken
+    );
+  } catch (error: unknown) {
+    console.log('error when create the playlist', error);
 
-  console.log('check playlist data', data);
+    return {
+      title: [''],
+      description: [''],
+      _error: ['Something went wrong'],
+    };
+  }
 }
