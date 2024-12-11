@@ -1,4 +1,5 @@
 import { albumApi } from '@/apis/album-api';
+import MoreButton from '@/components/album/more-button';
 import PlaySongButtonAlbum from '@/components/album/play-song-button-album';
 import PlaySongButtonTop from '@/components/album/play-song-button-top';
 import { convertToMinute } from '@/libs/common/convertToMinute';
@@ -138,14 +139,8 @@ export default async function AlbumPage({
                   }}
                 >
                   <Typography>{convertToMinute(song.duration)}</Typography>
-                  <MoreHoriz
-                    sx={{
-                      opacity: 0,
-                      '.MuiListItem-root:hover &': {
-                        opacity: 1,
-                      },
-                    }}
-                  />
+                  {/* More Button */}
+                  <MoreButton />
                 </Box>
               </ListItem>
             ))}
