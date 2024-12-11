@@ -13,6 +13,7 @@ interface IPlaySongButtonTopProps {
 }
 
 export default function PlaySongButtonTop({ album }: IPlaySongButtonTopProps) {
+  const [isClicked, setIsClicked] = useState(false);
   const [firstSong, setFirstSong] = useState<ISong>();
   const {
     isPlaying,
@@ -22,26 +23,45 @@ export default function PlaySongButtonTop({ album }: IPlaySongButtonTopProps) {
     currentSongId,
     setAudio,
     setCurrentSongId,
+    songIndex,
+    setNumSongsOfAlbum,
   } = useAudioContext();
+
+  const play = (currentSong: ISong) => {
+    const audio = generateAudioUrl(currentSong.audioFile);
+
+    if (isPlaying && currentSongId === currentSong._id) {
+      setIsPlaying(false);
+      setCurrentSongId(undefined);
+      setCurrentAlbumId(undefined);
+    } else {
+      setAudio(audio);
+      setIsPlaying(true);
+      setCurrentSongId(currentSong._id);
+      setCurrentAlbumId(album._id);
+    }
+  };
 
   const handlePlay = () => {
     if (!firstSong) return;
 
-    const audio = generateAudioUrl(firstSong?.audioFile);
-
     if (currentSongId && album._id === currentAlbumId) {
       setIsPlaying(!isPlaying);
     } else {
-      setIsPlaying(true);
-      setAudio(audio);
-      setCurrentAlbumId(album._id);
-      setCurrentSongId(firstSong._id);
+      play(firstSong);
+      setIsClicked(true);
+      setNumSongsOfAlbum(album.songs.length);
     }
   };
 
   useEffect(() => {
     setFirstSong(album.songs[0]);
   }, []);
+
+  useEffect(() => {
+    if (!isClicked) return;
+    play(album.songs[songIndex]);
+  }, [songIndex]);
 
   return (
     <IconButton

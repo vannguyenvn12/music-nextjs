@@ -48,7 +48,7 @@ export default function AudioFooter() {
 
   const handlePrevSong = () => {
     setSongIndex((currentIndex) => {
-      if (currentIndex < numSongsOfAlbum - 1) return numSongsOfAlbum - 1;
+      if (currentIndex <= 0) return numSongsOfAlbum - 1;
 
       return currentIndex - 1;
     });

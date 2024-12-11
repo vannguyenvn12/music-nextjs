@@ -7,6 +7,7 @@ import { PlayArrow } from '@mui/icons-material';
 import { Button } from '@mui/material';
 import PauseIcon from '@mui/icons-material/Pause';
 import { ISingleAlbum } from '@/libs/models/album-model';
+import { useEffect, useState } from 'react';
 
 interface IPlaySongButtonAlbumProps {
   song: ISong;
@@ -17,6 +18,8 @@ export default function PlaySongButtonAlbum({
   song,
   album,
 }: IPlaySongButtonAlbumProps) {
+  const [isClicked, setIsClicked] = useState(false);
+
   const {
     setAudio,
     setIsPlaying,
@@ -25,23 +28,38 @@ export default function PlaySongButtonAlbum({
     currentSongId,
     setCurrentAlbumId,
     currentAlbumId,
+    songIndex,
+    setNumSongsOfAlbum,
   } = useAudioContext();
 
-  const handlePlay = () => {
-    // Create a audio
-    const audio = generateAudioUrl(song.audioFile);
+  const play = (currentSong: ISong) => {
+    const audio = generateAudioUrl(currentSong.audioFile);
 
-    if (isPlaying && currentSongId === song._id) {
+    if (isPlaying && currentSongId === currentSong._id) {
       setIsPlaying(false);
       setCurrentSongId(undefined);
       setCurrentAlbumId(undefined);
     } else {
       setAudio(audio);
       setIsPlaying(true);
-      setCurrentSongId(song._id);
+      setCurrentSongId(currentSong._id);
       setCurrentAlbumId(album._id);
     }
   };
+
+  const handlePlay = () => {
+    // Create a audio
+    play(song);
+
+    setIsClicked(true);
+
+    setNumSongsOfAlbum(album.songs.length);
+  };
+
+  useEffect(() => {
+    if (!isClicked) return;
+    play(album.songs[songIndex]);
+  }, [songIndex]);
 
   return (
     <Button
