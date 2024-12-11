@@ -5,8 +5,9 @@ import { TextField } from '@mui/material';
 import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
 import Typography from '@mui/material/Typography';
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import SubmitPlaylist from './submit-playlist';
+import { usePlaylistContext } from '@/context/playlist-context';
 
 const style = {
   position: 'absolute',
@@ -29,11 +30,20 @@ export default function AddPlaylistModal({
   open,
   setOpen,
 }: IAddPlaylistModalProps) {
+  const { setIsSubmittedSuccess } = usePlaylistContext();
+
   const [state, formAction] = useActionState(createPlaylist, {
     title: [''],
     description: [''],
     _error: [''],
   });
+
+  useEffect(() => {
+    if (!state) {
+      setIsSubmittedSuccess(true);
+      setOpen(false);
+    }
+  }, [state]);
 
   return (
     <div>

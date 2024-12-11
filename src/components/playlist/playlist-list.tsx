@@ -7,22 +7,26 @@ import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { useEffect, useState } from 'react';
 import { IPlaylist } from '@/libs/models/playlist-model';
+import { usePlaylistContext } from '@/context/playlist-context';
 
 export default function PlaylistList() {
+  const { isSubmittedSuccess } = usePlaylistContext();
   const [playlists, setPlaylists] = useState<IPlaylist[]>([]);
   const { data: session } = useSession();
 
   useEffect(() => {
+    const fetchPlaylists = async () => {
+      if (!session?.accessToken) return;
+
+      const data = await playlistApi.getMyPlaylists(session.accessToken);
+
+      setPlaylists(data.data);
+    };
+
     fetchPlaylists();
-  }, []);
+  }, [session?.accessToken, isSubmittedSuccess]);
 
   if (!session?.accessToken) return null;
-
-  const fetchPlaylists = async () => {
-    const data = await playlistApi.getMyPlaylists(session?.accessToken);
-
-    setPlaylists(data.data);
-  };
 
   return (
     <>
