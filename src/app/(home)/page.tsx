@@ -3,6 +3,12 @@ import AlbumCard from '@/components/album/card';
 import { IAlbum } from '@/libs/models/album-model';
 import { Box, Grid2 as Grid, Typography } from '@mui/material';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'VMusic - Web Player',
+  description: 'This is just a description',
+};
 
 export default async function HomePage() {
   const data = await albumApi.getAll();
