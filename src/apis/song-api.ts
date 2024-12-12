@@ -16,6 +16,7 @@ export const songApi = {
     return fetchClient<ISongLikeResponse>({
       method: 'GET',
       url: `/songs/${songId}/likes`,
+      next: { tags: ['likeCount'] },
     });
   },
 };

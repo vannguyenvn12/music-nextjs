@@ -17,6 +17,7 @@ export default async function SongDetailPage({
 
   const data = await songApi.getBySlug(slug);
   const comments = await commentApi.getAll(data.data._id);
+  const like = await songApi.getLike(data.data._id);
 
   if (data.statusCode === 404) {
     notFound();
@@ -41,7 +42,7 @@ export default async function SongDetailPage({
       </Box>
 
       {/* Song Like */}
-      <SongLike song={data.data} />
+      <SongLike song={data.data} likeCount={like.data} />
       {/* Comment */}
       <Divider />
       <Comment song={data.data} comments={comments.data} />

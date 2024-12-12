@@ -29,6 +29,7 @@ export const userApi = {
       method: 'GET',
       url: `/users/check-like-song?songId=${songId}`,
       accessToken,
+      next: { tags: ['isLike'] },
     });
   },
 };
