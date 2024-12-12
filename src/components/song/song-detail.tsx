@@ -10,12 +10,15 @@ import './song-detail.css';
 import { formatTime } from '@/libs/common/convertToMinute';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import PauseIcon from '@mui/icons-material/Pause';
+import { useAudioContext } from '@/context/audio-context';
 
 interface ISongDetailProps {
   audio: string;
 }
 
 export default function SongDetail({ audio }: ISongDetailProps) {
+  const { setIsPlaying, setAudio } = useAudioContext();
+
   const waveformRef = useRef<HTMLDivElement>(null);
   const [gradient, setGradient] = useState<CanvasGradient>();
   const [progressGradient, setProgressGradient] = useState<CanvasGradient>();
@@ -100,6 +103,9 @@ export default function SongDetail({ audio }: ISongDetailProps) {
       'pointermove',
       (e) => (hover.style.width = `${e.offsetX}px`)
     );
+
+    setIsPlaying(isPlaying);
+    setAudio(audio);
   }, [isPlaying]);
 
   return (
