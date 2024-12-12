@@ -2,6 +2,7 @@
 
 import { commentApi } from '@/apis/comment-api';
 import { auth } from '@/libs/auth/auth';
+import { revalidateTag } from 'next/cache';
 
 export async function createComment(formData: FormData) {
   const song = formData.get('song');
@@ -12,7 +13,7 @@ export async function createComment(formData: FormData) {
 
   if (!song || !text || !duration || !session?.accessToken) return;
 
-  const data = await commentApi.create(
+  await commentApi.create(
     {
       song: song.toString(),
       text: text.toString(),
@@ -21,5 +22,5 @@ export async function createComment(formData: FormData) {
     session.accessToken
   );
 
-  console.log('check comment', data);
+  revalidateTag('comments');
 }

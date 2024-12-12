@@ -1,8 +1,11 @@
 import { createComment } from '@/actions/comment/comment.action';
+import { commentApi } from '@/apis/comment-api';
 import { ISong } from '@/libs/models/song-model';
 import { Avatar, Box, Button, TextField, Typography } from '@mui/material';
 
-export default function Comment({ song }: { song: ISong }) {
+export default async function Comment({ song }: { song: ISong }) {
+  const comments = await commentApi.getAll(song._id);
+
   return (
     <Box mt={3}>
       <Box sx={{ display: 'flex' }} component='form' action={createComment}>
@@ -26,16 +29,20 @@ export default function Comment({ song }: { song: ISong }) {
         <Button type='submit'>Comment</Button>
       </Box>
 
-      <Box sx={{ display: 'flex', alignItems: 'center' }} mt={5}>
-        <Box>
-          <Avatar alt='Remy Sharp' src='/static/images/avatar/1.jpg' />
-          <Typography color='primary'>Van Nguyen</Typography>
+      {comments.data.map((comment) => (
+        <Box
+          sx={{ display: 'flex', alignItems: 'center' }}
+          mt={5}
+          key={comment._id}
+        >
+          <Box>
+            <Avatar alt='Remy Sharp' src='/static/images/avatar/1.jpg' />
+            <Typography color='primary'>{comment.commentByName}</Typography>
+          </Box>
+          <Typography sx={{ ml: 3, flex: 1 }}>{comment.text}</Typography>
+          <Typography>2:30</Typography>
         </Box>
-        <Typography sx={{ ml: 3, flex: 1 }}>
-          This song is good, asdasd
-        </Typography>
-        <Typography>2:30</Typography>
-      </Box>
+      ))}
     </Box>
   );
 }

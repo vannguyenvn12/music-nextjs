@@ -1,4 +1,7 @@
-import { ICommentPayload } from '@/libs/models/comment-model';
+import {
+  ICommentPayload,
+  ICommentsResponse,
+} from '@/libs/models/comment-model';
 import { fetchClient } from './fetchClient';
 import {
   IAuthCredentialPayload,
@@ -13,6 +16,16 @@ export const commentApi = {
       url: '/comments',
       data,
       accessToken,
+    });
+  },
+
+  getAll(songId: string) {
+    return fetchClient<ICommentsResponse>({
+      method: 'GET',
+      url: `/comments/song/${songId}`,
+      next: {
+        tags: ['comments'],
+      },
     });
   },
 };
