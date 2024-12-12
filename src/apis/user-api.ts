@@ -11,4 +11,12 @@ export const userApi = {
       accessToken,
     });
   },
+
+  checkLikeSong(songId: string, accessToken: string) {
+    return fetchClient<IAuthResponse>({
+      method: 'GET',
+      url: `/users/check-like-song?songId=${songId}`,
+      accessToken,
+    });
+  },
 };
