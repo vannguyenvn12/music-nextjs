@@ -2,7 +2,14 @@ import { songApi } from '@/apis/song-api';
 import SongDetail from '@/components/song/song-detail';
 import SongLike from '@/components/song/song-like';
 import { generateAudioUrl, generateImageUrl } from '@/libs/common/generateUrl';
-import { Box, Typography } from '@mui/material';
+import {
+  Avatar,
+  Box,
+  Button,
+  Divider,
+  TextField,
+  Typography,
+} from '@mui/material';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
@@ -39,6 +46,25 @@ export default async function SongDetailPage({
 
       {/* Song Like */}
       <SongLike song={data.data} />
+      {/* Comment */}
+      <Divider />
+      <Box mt={3}>
+        <Box sx={{ display: 'flex' }}>
+          <TextField fullWidth />
+          <Button>Comment</Button>
+        </Box>
+
+        <Box sx={{ display: 'flex', alignItems: 'center' }} mt={5}>
+          <Box>
+            <Avatar alt='Remy Sharp' src='/static/images/avatar/1.jpg' />
+            <Typography color='primary'>Van Nguyen</Typography>
+          </Box>
+          <Typography sx={{ ml: 3, flex: 1 }}>
+            This song is good, asdasd
+          </Typography>
+          <Typography>2:30</Typography>
+        </Box>
+      </Box>
     </Box>
   );
 }
