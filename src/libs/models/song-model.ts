@@ -10,6 +10,7 @@ export interface ISong {
 }
 
 export interface ISongResponse {
+  statusCode?: number;
   message: string;
   data: ISong;
 }

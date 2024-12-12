@@ -9,7 +9,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import './song-detail.css';
 import { formatTime } from '@/libs/common/convertToMinute';
 
-export default function SongDetail() {
+interface ISongDetailProps {
+  audio: string;
+}
+
+export default function SongDetail({ audio }: ISongDetailProps) {
   const waveformRef = useRef<HTMLDivElement>(null);
   const [gradient, setGradient] = useState<CanvasGradient>();
   const [progressGradient, setProgressGradient] = useState<CanvasGradient>();
@@ -18,7 +22,7 @@ export default function SongDetail() {
     waveColor: gradient,
     progressColor: progressGradient,
     barWidth: 2,
-    url: 'http://localhost:5001/audio/audioFile-1731692155951-376380711.mp3',
+    url: audio,
   });
 
   const { isPlaying } = useWavesurferState(wavesurfer);
