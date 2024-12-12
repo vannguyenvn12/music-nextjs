@@ -1,6 +1,9 @@
 import { IAuthResponse } from '@/libs/models/auth-model';
 import { fetchClient } from './fetchClient';
-import { ILikeSongPayload } from '@/libs/models/user-model';
+import {
+  ICheckLikeSongResponse,
+  ILikeSongPayload,
+} from '@/libs/models/user-model';
 
 export const userApi = {
   likeSong(data: ILikeSongPayload, accessToken: string) {
@@ -12,8 +15,17 @@ export const userApi = {
     });
   },
 
-  checkLikeSong(songId: string, accessToken: string) {
+  unlikeSong(data: ILikeSongPayload, accessToken: string) {
     return fetchClient<IAuthResponse>({
+      method: 'POST',
+      url: '/users/unlike-song',
+      data,
+      accessToken,
+    });
+  },
+
+  checkLikeSong(songId: string, accessToken: string) {
+    return fetchClient<ICheckLikeSongResponse>({
       method: 'GET',
       url: `/users/check-like-song?songId=${songId}`,
       accessToken,
