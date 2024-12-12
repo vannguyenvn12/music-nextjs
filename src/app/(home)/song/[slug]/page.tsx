@@ -1,3 +1,9 @@
+import SongDetail from '@/components/song/song-detail';
+
 export default function SongDetailPage() {
-  return <div>Song Detail Page</div>;
+  return (
+    <>
+      <SongDetail />
+    </>
+  );
 }
