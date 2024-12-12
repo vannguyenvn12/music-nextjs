@@ -10,8 +10,14 @@ import { useAudioContext } from '@/context/audio-context';
 import H5AudioPlayer from 'react-h5-audio-player';
 
 export default function AudioFooter() {
-  const { audio, isPlaying, setIsPlaying, setSongIndex, numSongsOfAlbum } =
-    useAudioContext();
+  const {
+    audio,
+    isPlaying,
+    setIsPlaying,
+    setSongIndex,
+    numSongsOfAlbum,
+    currentDuration,
+  } = useAudioContext();
   const audioRef = useRef<H5AudioPlayer>(null);
 
   const [mounted, setMounted] = useState(false);
@@ -31,6 +37,12 @@ export default function AudioFooter() {
 
     tryPlay();
   }, [isPlaying]);
+
+  useEffect(() => {
+    if (!audioRef.current?.audio?.current) return;
+
+    audioRef.current.audio.current.currentTime = currentDuration;
+  }, [isPlaying, currentDuration]);
 
   useEffect(() => {
     setMounted(true);

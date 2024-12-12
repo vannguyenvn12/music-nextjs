@@ -17,6 +17,9 @@ interface IAudioContext {
 
   numSongsOfAlbum: number;
   setNumSongsOfAlbum: React.Dispatch<React.SetStateAction<number>>;
+
+  currentDuration: number;
+  setCurrentDuration: React.Dispatch<React.SetStateAction<number>>;
 }
 
 const AudioContext = createContext<IAudioContext>({
@@ -32,6 +35,8 @@ const AudioContext = createContext<IAudioContext>({
   setSongIndex: () => {},
   numSongsOfAlbum: 0,
   setNumSongsOfAlbum: () => {},
+  currentDuration: 0,
+  setCurrentDuration: () => {},
 });
 
 export default function AudioProvider({
@@ -45,6 +50,7 @@ export default function AudioProvider({
   const [currentAlbumId, setCurrentAlbumId] = useState<string | undefined>();
   const [songIndex, setSongIndex] = useState(0);
   const [numSongsOfAlbum, setNumSongsOfAlbum] = useState(0);
+  const [currentDuration, setCurrentDuration] = useState(0);
 
   return (
     <AudioContext.Provider
@@ -61,6 +67,8 @@ export default function AudioProvider({
         setSongIndex,
         numSongsOfAlbum,
         setNumSongsOfAlbum,
+        currentDuration,
+        setCurrentDuration,
       }}
     >
       {children}

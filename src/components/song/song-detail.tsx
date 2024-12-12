@@ -17,7 +17,7 @@ interface ISongDetailProps {
 }
 
 export default function SongDetail({ audio }: ISongDetailProps) {
-  const { setIsPlaying, setAudio } = useAudioContext();
+  const { setIsPlaying, setAudio, setCurrentDuration } = useAudioContext();
 
   const waveformRef = useRef<HTMLDivElement>(null);
   const [gradient, setGradient] = useState<CanvasGradient>();
@@ -89,10 +89,9 @@ export default function SongDetail({ audio }: ISongDetailProps) {
       'decode',
       (duration) => (durationEl.textContent = formatTime(duration))
     );
-    wavesurfer.on(
-      'timeupdate',
-      (currentTime) => (timeEl.textContent = formatTime(currentTime))
-    );
+    wavesurfer.on('timeupdate', (currentTime) => {
+      timeEl.textContent = formatTime(currentTime);
+    });
 
     const hover = document.getElementById('hover');
     const waveform = document.getElementById('waveform');
@@ -106,6 +105,12 @@ export default function SongDetail({ audio }: ISongDetailProps) {
 
     setIsPlaying(isPlaying);
     setAudio(audio);
+
+    wavesurfer.on('interaction', () => {
+      wavesurfer.once('timeupdate', (currentTime) => {
+        setCurrentDuration(currentTime);
+      });
+    });
   }, [isPlaying]);
 
   return (
