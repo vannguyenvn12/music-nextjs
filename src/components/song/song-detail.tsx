@@ -8,6 +8,8 @@ import { Button } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './song-detail.css';
 import { formatTime } from '@/libs/common/convertToMinute';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import PauseIcon from '@mui/icons-material/Pause';
 
 interface ISongDetailProps {
   audio: string;
@@ -102,14 +104,14 @@ export default function SongDetail({ audio }: ISongDetailProps) {
 
   return (
     <>
+      <Button variant='contained' onClick={onPlayPause}>
+        {isPlaying ? <PauseIcon /> : <PlayArrowIcon />}
+      </Button>
       <div id='waveform' ref={waveformRef}>
         <div id='time'>0:00</div>
         <div id='duration'>0:00</div>
         <div id='hover'></div>
       </div>
-      <Button variant='contained' onClick={onPlayPause}>
-        {isPlaying ? 'Pause' : 'Play'}
-      </Button>
     </>
   );
 }
