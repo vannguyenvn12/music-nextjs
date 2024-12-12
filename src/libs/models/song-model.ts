@@ -14,3 +14,9 @@ export interface ISongResponse {
   message: string;
   data: ISong;
 }
+
+export interface ISongLikeResponse {
+  statusCode?: number;
+  message: string;
+  data: number;
+}

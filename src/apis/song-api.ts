@@ -1,4 +1,4 @@
-import { ISongResponse } from '@/libs/models/song-model';
+import { ISongLikeResponse, ISongResponse } from '@/libs/models/song-model';
 import { fetchClient } from './fetchClient';
 
 export const songApi = {
@@ -9,6 +9,13 @@ export const songApi = {
     return fetchClient<ISongResponse>({
       method: 'GET',
       url: `/songs/${slug}/slug`,
+    });
+  },
+
+  getLike(songId: string) {
+    return fetchClient<ISongLikeResponse>({
+      method: 'GET',
+      url: `/songs/${songId}/likes`,
     });
   },
 };

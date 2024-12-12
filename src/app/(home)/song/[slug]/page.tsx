@@ -1,5 +1,6 @@
 import { songApi } from '@/apis/song-api';
 import SongDetail from '@/components/song/song-detail';
+import SongLike from '@/components/song/song-like';
 import { generateAudioUrl, generateImageUrl } from '@/libs/common/generateUrl';
 import { Box, Typography } from '@mui/material';
 import Image from 'next/image';
@@ -13,6 +14,9 @@ export default async function SongDetailPage({
   const slug = (await params).slug;
 
   const data = await songApi.getBySlug(slug);
+  const dataLike = await songApi.getLike(data.data._id);
+
+  console.log('check data like', dataLike.data);
 
   if (data.statusCode === 404) {
     notFound();
@@ -35,6 +39,9 @@ export default async function SongDetailPage({
           height={150}
         />
       </Box>
+
+      {/* Song Like */}
+      <SongLike likeCount={dataLike.data} />
     </Box>
   );
 }
