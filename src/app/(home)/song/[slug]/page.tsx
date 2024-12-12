@@ -8,6 +8,24 @@ import { Box, Divider, Typography } from '@mui/material';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
+import type { Metadata } from 'next';
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  // read route params
+  const slug = (await params).slug;
+
+  // fetch data
+  const album = await songApi.getBySlug(slug);
+
+  return {
+    title: `${album.data.title} | VMusic`,
+  };
+}
+
 export default async function SongDetailPage({
   params,
 }: {

@@ -15,6 +15,23 @@ import {
 } from '@mui/material';
 import Image from 'next/image';
 import Link from 'next/link';
+import type { Metadata } from 'next';
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  // read route params
+  const slug = (await params).slug;
+
+  // fetch data
+  const album = await albumApi.get(slug);
+
+  return {
+    title: `${album.data.title} | VMusic`,
+  };
+}
 
 export async function generateStaticParams() {
   const albums = await albumApi.getAll();

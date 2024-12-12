@@ -10,6 +10,12 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import SignUpForm from '@/components/auth/sign-up-form';
 import Link from 'next/link';
 
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'VMusic - Sign Up',
+};
+
 export default async function SignUpPage() {
   return (
     <>
