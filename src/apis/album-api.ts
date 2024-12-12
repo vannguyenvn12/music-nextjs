@@ -13,6 +13,10 @@ export const albumApi = {
     });
   },
   get(id: string) {
-    return fetchClient<IAlbumResponse>({ method: 'GET', url: `/albums/${id}` });
+    return fetchClient<IAlbumResponse>({
+      method: 'GET',
+      url: `/albums/${id}`,
+      next: { tags: ['album'] },
+    });
   },
 };
