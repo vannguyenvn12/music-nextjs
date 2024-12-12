@@ -67,9 +67,9 @@ export default function SongLike({ song }: ISongLikeProps) {
         <Button
           type='submit'
           variant='outlined'
-          color={likeCount ? 'warning' : 'primary'}
+          color={isLiked ? 'warning' : 'primary'}
         >
-          {likeCount ? 'Liked' : 'Like'}
+          {isLiked ? 'Liked' : 'Like'}
         </Button>
       </Box>
 
