@@ -10,11 +10,11 @@ import {
   IconButton,
   List,
   ListItem,
-  ListItemText,
   Stack,
   Typography,
 } from '@mui/material';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export async function generateStaticParams() {
   const albums = await albumApi.getAll();
@@ -130,11 +130,15 @@ export default async function AlbumPage({
                   {/* Button */}
                   <PlaySongButtonAlbum song={song} album={album.data} />
                 </Typography>
-                <ListItemText
-                  primary={song.title}
-                  secondary={album.data.artistName}
-                  sx={{ flex: 1 }}
-                />
+                <Box sx={{ flex: 1 }}>
+                  <Link
+                    href={`/song/${song.slug}`}
+                    style={{ color: '#fff', textDecoration: 'none' }}
+                  >
+                    {song.title}
+                  </Link>
+                  <Typography>{album.data.artistName}</Typography>
+                </Box>
                 <Box
                   sx={{
                     width: 100,
