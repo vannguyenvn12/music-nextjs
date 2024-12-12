@@ -6,6 +6,8 @@ import {
 } from '@/libs/hooks/wavesurfer';
 import { Button } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import './song-detail.css';
+import { formatTime } from '@/libs/common/convertToMinute';
 
 export default function SongDetail() {
   const waveformRef = useRef<HTMLDivElement>(null);
@@ -68,10 +70,38 @@ export default function SongDetail() {
     setProgressGradient(progressGradient);
   }, []);
 
+  useEffect(() => {
+    const timeEl = document.querySelector('#time');
+    const durationEl = document.querySelector('#duration');
+
+    if (!wavesurfer || !timeEl || !durationEl) return;
+
+    wavesurfer.on(
+      'decode',
+      (duration) => (durationEl.textContent = formatTime(duration))
+    );
+    wavesurfer.on(
+      'timeupdate',
+      (currentTime) => (timeEl.textContent = formatTime(currentTime))
+    );
+
+    const hover = document.getElementById('hover');
+    const waveform = document.getElementById('waveform');
+
+    if (!waveform || !hover) return;
+
+    waveform.addEventListener(
+      'pointermove',
+      (e) => (hover.style.width = `${e.offsetX}px`)
+    );
+  }, [isPlaying]);
+
   return (
     <>
       <div id='waveform' ref={waveformRef}>
-        Song Detail Page
+        <div id='time'>0:00</div>
+        <div id='duration'>0:00</div>
+        <div id='hover'></div>
       </div>
       <Button variant='contained' onClick={onPlayPause}>
         {isPlaying ? 'Pause' : 'Play'}
