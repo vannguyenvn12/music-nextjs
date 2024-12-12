@@ -1,13 +1,9 @@
+import { IAuthResponse } from '@/libs/models/auth-model';
 import {
   ICommentPayload,
   ICommentsResponse,
 } from '@/libs/models/comment-model';
 import { fetchClient } from './fetchClient';
-import {
-  IAuthCredentialPayload,
-  IAuthResponse,
-  IAuthSocialPayload,
-} from '@/libs/models/auth-model';
 
 export const commentApi = {
   create(data: ICommentPayload, accessToken: string) {

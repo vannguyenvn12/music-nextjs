@@ -16,8 +16,6 @@ export default function Comment({
 }) {
   const { currentDuration } = useAudioContext();
 
-  console.log('check current duration', currentDuration);
-
   return (
     <Box mt={3}>
       <Box sx={{ display: 'flex' }} component='form' action={createComment}>
