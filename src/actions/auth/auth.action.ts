@@ -2,6 +2,7 @@
 
 import { signIn } from '@/libs/auth/auth';
 import { signInSchema, signUpSchema } from '@/libs/schema/auth.schema';
+import { CredentialsSignin } from 'next-auth';
 
 export async function signInWithGithub() {
   await signIn('github', { redirectTo: '/' });
@@ -21,6 +22,7 @@ export async function signInWithCredentials(
     return {
       _isSuccess: false,
       ...result,
+      _error: [''],
     };
   }
 
@@ -35,13 +37,23 @@ export async function signInWithCredentials(
       _isSuccess: true,
       username: [''],
       password: [''],
+      _error: [''],
     };
   } catch (error: unknown) {
-    console.log('check error', error);
+    if (error instanceof CredentialsSignin) {
+      return {
+        _isSuccess: false,
+        username: [''],
+        password: [''],
+        _error: ['Bad Credentials'],
+      };
+    }
+
     return {
       _isSuccess: false,
       username: [''],
       password: [''],
+      _error: ['Something went wrong'],
     };
   }
 }

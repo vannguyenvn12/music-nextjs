@@ -1,7 +1,13 @@
 'use client';
 
 import { signInWithCredentials } from '@/actions/auth/auth.action';
-import { Box, FormControl, FormLabel, TextField } from '@mui/material';
+import {
+  Box,
+  FormControl,
+  FormLabel,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { useActionState, useEffect } from 'react';
 import AuthButton from './auth-button';
 
@@ -10,6 +16,7 @@ export default function SignInForm() {
     _isSuccess: false,
     username: [''],
     password: [''],
+    _error: [''],
   });
 
   useEffect(() => {
@@ -58,6 +65,10 @@ export default function SignInForm() {
           variant='outlined'
         />
       </FormControl>
+
+      {state?._error?.[0] && (
+        <Typography color='error'>{state?._error?.[0]}</Typography>
+      )}
 
       <AuthButton>Sign In</AuthButton>
     </Box>
