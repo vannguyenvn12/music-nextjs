@@ -16,8 +16,6 @@ export default async function SongDetailPage({
   const data = await songApi.getBySlug(slug);
   const dataLike = await songApi.getLike(data.data._id);
 
-  console.log('check data like', dataLike.data);
-
   if (data.statusCode === 404) {
     notFound();
   }
@@ -41,7 +39,7 @@ export default async function SongDetailPage({
       </Box>
 
       {/* Song Like */}
-      <SongLike likeCount={dataLike.data} />
+      <SongLike likeCount={dataLike.data} song={data.data} />
     </Box>
   );
 }
