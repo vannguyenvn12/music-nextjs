@@ -1,10 +1,22 @@
+'use client';
+
 import { createComment } from '@/actions/comment/comment.action';
-import { commentApi } from '@/apis/comment-api';
+import { useAudioContext } from '@/context/audio-context';
+import { convertToMinute } from '@/libs/common/convertToMinute';
+import { IComment } from '@/libs/models/comment-model';
 import { ISong } from '@/libs/models/song-model';
 import { Avatar, Box, Button, TextField, Typography } from '@mui/material';
 
-export default async function Comment({ song }: { song: ISong }) {
-  const comments = await commentApi.getAll(song._id);
+export default function Comment({
+  song,
+  comments,
+}: {
+  song: ISong;
+  comments: IComment[];
+}) {
+  const { currentDuration } = useAudioContext();
+
+  console.log('check current duration', currentDuration);
 
   return (
     <Box mt={3}>
@@ -20,7 +32,7 @@ export default async function Comment({ song }: { song: ISong }) {
           type='hidden'
           fullWidth
           name='duration'
-          value={10}
+          value={currentDuration}
           sx={{ display: 'none' }}
         />
 
@@ -29,7 +41,7 @@ export default async function Comment({ song }: { song: ISong }) {
         <Button type='submit'>Comment</Button>
       </Box>
 
-      {comments.data.map((comment) => (
+      {comments.map((comment) => (
         <Box
           sx={{ display: 'flex', alignItems: 'center' }}
           mt={5}
@@ -40,7 +52,7 @@ export default async function Comment({ song }: { song: ISong }) {
             <Typography color='primary'>{comment.commentByName}</Typography>
           </Box>
           <Typography sx={{ ml: 3, flex: 1 }}>{comment.text}</Typography>
-          <Typography>2:30</Typography>
+          <Typography>{convertToMinute(comment.duration)}</Typography>
         </Box>
       ))}
     </Box>

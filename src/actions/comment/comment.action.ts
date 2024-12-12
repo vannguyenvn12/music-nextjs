@@ -17,7 +17,7 @@ export async function createComment(formData: FormData) {
     {
       song: song.toString(),
       text: text.toString(),
-      duration: parseFloat(duration.toString()),
+      duration: parseInt(duration.toString()) || 0,
     },
     session.accessToken
   );

@@ -1,16 +1,10 @@
+import { commentApi } from '@/apis/comment-api';
 import { songApi } from '@/apis/song-api';
 import Comment from '@/components/comment/comment';
 import SongDetail from '@/components/song/song-detail';
 import SongLike from '@/components/song/song-like';
 import { generateAudioUrl, generateImageUrl } from '@/libs/common/generateUrl';
-import {
-  Avatar,
-  Box,
-  Button,
-  Divider,
-  TextField,
-  Typography,
-} from '@mui/material';
+import { Box, Divider, Typography } from '@mui/material';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
@@ -22,6 +16,7 @@ export default async function SongDetailPage({
   const slug = (await params).slug;
 
   const data = await songApi.getBySlug(slug);
+  const comments = await commentApi.getAll(data.data._id);
 
   if (data.statusCode === 404) {
     notFound();
@@ -49,7 +44,7 @@ export default async function SongDetailPage({
       <SongLike song={data.data} />
       {/* Comment */}
       <Divider />
-      <Comment song={data.data} />
+      <Comment song={data.data} comments={comments.data} />
     </Box>
   );
 }
