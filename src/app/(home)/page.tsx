@@ -2,6 +2,7 @@ import { albumApi } from '@/apis/album-api';
 import AlbumCard from '@/components/album/card';
 import { IAlbum } from '@/libs/models/album-model';
 import { Box, Grid2 as Grid, Typography } from '@mui/material';
+import Link from 'next/link';
 
 export default async function HomePage() {
   const data = await albumApi.getAll();
@@ -32,7 +33,12 @@ export default async function HomePage() {
             }}
           >
             <Typography variant='h5'>Albums: {artistName}</Typography>
-            <Typography variant='body2' sx={{ color: '#fff' }}>
+            <Typography
+              component={Link}
+              href={`/album-artist/${artistName}`}
+              variant='body2'
+              sx={{ color: '#fff', textDecoration: 'none' }}
+            >
               Show all
             </Typography>
           </Box>
