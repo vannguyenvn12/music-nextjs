@@ -1,13 +1,12 @@
 import { Box, Drawer, Toolbar } from '@mui/material';
 import PlaylistList from '../playlist/playlist-list';
 import SidebarTop from './sidebar-top';
-import PlaylistProvider from '@/context/playlist-context';
 
 const drawerWidth = 240;
 
 export default function Sidebar() {
   return (
-    <PlaylistProvider>
+    <>
       <Drawer
         variant='permanent'
         sx={{
@@ -30,6 +29,6 @@ export default function Sidebar() {
           <PlaylistList />
         </Box>
       </Drawer>
-    </PlaylistProvider>
+    </>
   );
 }

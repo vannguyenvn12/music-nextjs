@@ -2,7 +2,7 @@ import MoreButton from '@/components/album/more-button';
 import PlaySongButtonAlbum from '@/components/album/play-song-button-album';
 import PlaySongButtonTop from '@/components/album/play-song-button-top';
 import { convertToMinute } from '@/libs/common/convertToMinute';
-import { AccessTime, Add, MoreHoriz } from '@mui/icons-material';
+import { AccessTime, MoreHoriz } from '@mui/icons-material';
 import {
   Box,
   Container,
@@ -16,6 +16,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { playlistApi } from '@/apis/playlist-api';
+import RemovePlaylistButton from '@/components/playlist/remove-playlist-button';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -74,9 +75,8 @@ export default async function PlaylistPage({
         <Stack direction='row' spacing={2} alignItems='center' mb={4}>
           {/* Play Top */}
           <PlaySongButtonTop item={playlist.data} />
-          <IconButton>
-            <Add />
-          </IconButton>
+          {/* Remove play button */}
+          <RemovePlaylistButton playlistId={slug} />
           <IconButton>
             <MoreHoriz />
           </IconButton>
