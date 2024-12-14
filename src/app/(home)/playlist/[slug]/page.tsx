@@ -159,7 +159,7 @@ export default async function PlaylistPage({
                 >
                   <Typography>{convertToMinute(song.duration)}</Typography>
                   {/* More Button */}
-                  <MoreButton song={song} />
+                  <MoreButton song={song} type='remove' />
                 </Box>
               </ListItem>
             ))}

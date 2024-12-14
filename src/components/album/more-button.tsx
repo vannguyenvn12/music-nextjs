@@ -6,7 +6,13 @@ import { useState } from 'react';
 import AddToPlaylistButton from '../playlist/add-to-playlist-button';
 import { ISong } from '@/libs/models/song-model';
 
-export default function MoreButton({ song }: { song: ISong }) {
+export default function MoreButton({
+  song,
+  type,
+}: {
+  song: ISong;
+  type?: 'add' | 'remove';
+}) {
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -51,7 +57,7 @@ export default function MoreButton({ song }: { song: ISong }) {
           horizontal: 'right',
         }}
       >
-        <AddToPlaylistButton song={song} />
+        <AddToPlaylistButton song={song} type={type} />
       </Popover>
     </div>
   );

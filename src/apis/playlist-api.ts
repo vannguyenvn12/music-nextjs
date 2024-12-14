@@ -26,11 +26,22 @@ export const playlistApi = {
     return fetchClient<IPlaylistResponse>({
       method: 'GET',
       url: `/playlists/${id}`,
+      next: { tags: ['playlist'] },
     });
   },
   addSong(data: IAddSongToPlaylistPayload, accessToken: string) {
     return fetchClient<IPlaylistsResponse>({
       method: 'POST',
+      url: `/playlists/${data.playlistId}/songs`,
+      data: {
+        songIds: data.songIds,
+      },
+      accessToken,
+    });
+  },
+  removeSong(data: IAddSongToPlaylistPayload, accessToken: string) {
+    return fetchClient<IPlaylistsResponse>({
+      method: 'DELETE',
       url: `/playlists/${data.playlistId}/songs`,
       data: {
         songIds: data.songIds,
