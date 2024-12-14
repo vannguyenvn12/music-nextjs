@@ -22,6 +22,12 @@ export const playlistApi = {
       accessToken,
     });
   },
+  get(id: string) {
+    return fetchClient<IPlaylistResponse>({
+      method: 'GET',
+      url: `/playlists/${id}`,
+    });
+  },
   addSong(data: IAddSongToPlaylistPayload, accessToken: string) {
     return fetchClient<IPlaylistsResponse>({
       method: 'POST',

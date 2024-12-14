@@ -8,15 +8,16 @@ import { Button } from '@mui/material';
 import PauseIcon from '@mui/icons-material/Pause';
 import { ISingleAlbum } from '@/libs/models/album-model';
 import { useEffect, useState } from 'react';
+import { IPlaylist } from '@/libs/models/playlist-model';
 
 interface IPlaySongButtonAlbumProps {
   song: ISong;
-  album: ISingleAlbum;
+  item: ISingleAlbum | IPlaylist;
 }
 
 export default function PlaySongButtonAlbum({
   song,
-  album,
+  item,
 }: IPlaySongButtonAlbumProps) {
   const [isClicked, setIsClicked] = useState(false);
 
@@ -43,7 +44,7 @@ export default function PlaySongButtonAlbum({
       setAudio(audio);
       setIsPlaying(true);
       setCurrentSongId(currentSong._id);
-      setCurrentAlbumId(album._id);
+      setCurrentAlbumId(item._id);
     }
   };
 
@@ -53,12 +54,12 @@ export default function PlaySongButtonAlbum({
 
     setIsClicked(true);
 
-    setNumSongsOfAlbum(album.songs.length);
+    setNumSongsOfAlbum(item.songs.length);
   };
 
   useEffect(() => {
     if (!isClicked) return;
-    play(album.songs[songIndex]);
+    play(item.songs[songIndex]);
   }, [songIndex]);
 
   return (
@@ -70,7 +71,7 @@ export default function PlaySongButtonAlbum({
     >
       {isPlaying &&
       song._id === currentSongId &&
-      album._id === currentAlbumId ? (
+      item._id === currentAlbumId ? (
         <PauseIcon />
       ) : (
         <PlayArrow />

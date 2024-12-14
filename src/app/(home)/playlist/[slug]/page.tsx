@@ -1,52 +1,58 @@
-'use client';
-
-import {
-  AccessTime,
-  Add,
-  MoreHoriz,
-  PlayArrow,
-  PlayCircle,
-} from '@mui/icons-material';
+import MoreButton from '@/components/album/more-button';
+import PlaySongButtonAlbum from '@/components/album/play-song-button-album';
+import PlaySongButtonTop from '@/components/album/play-song-button-top';
+import { convertToMinute } from '@/libs/common/convertToMinute';
+import { AccessTime, Add, MoreHoriz } from '@mui/icons-material';
 import {
   Box,
-  Button,
   Container,
   IconButton,
   List,
   ListItem,
-  ListItemText,
   Stack,
   Typography,
 } from '@mui/material';
+import Image from 'next/image';
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { playlistApi } from '@/apis/playlist-api';
 
-const songs = [
-  { id: 1, title: 'Ca Khúc Cuối', artist: 'Wxrdie', duration: '3:05' },
-  { id: 2, title: 'Thèn Chóa', artist: 'Wxrdie, KayC', duration: '4:04' },
-  {
-    id: 3,
-    title: 'Băng Qua Cầu Giấy',
-    artist: 'Wxrdie, RPT JasonDilla',
-    duration: '3:26',
-  },
-  { id: 4, title: 'Đến Thăm Anh Đi', artist: 'Wxrdie', duration: '4:22' },
-  { id: 5, title: 'Life Of A Hustler', artist: 'Wxrdie', duration: '3:45' },
-];
+type Props = {
+  params: Promise<{ slug: string }>;
+};
 
-export default function MusicPlayer() {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  // read route params
+  const slug = (await params).slug;
+
+  // fetch data
+  const playlist = await playlistApi.get(slug);
+
+  return {
+    title: `${playlist.data.title} | Playlist VMusic`,
+  };
+}
+
+export default async function PlaylistPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const slug = (await params).slug;
+
+  const playlist = await playlistApi.get(slug);
+
   return (
     <Box sx={{ minHeight: '100vh', py: 4 }}>
       <Container maxWidth='lg'>
         <Stack direction='row' spacing={3} mb={4}>
-          <Box
-            component='img'
-            src='/placeholder.svg'
-            alt='Album cover'
-            sx={{
-              width: 232,
-              height: 232,
-              borderRadius: 2,
-            }}
+          <Image
+            src='http://localhost:5001/songs/cover-1731693089115-989688604.jpg'
+            alt='Placeholder'
+            width={232}
+            height={232}
           />
+
           <Box>
             <Typography variant='body2' color='text.secondary'>
               Album
@@ -60,21 +66,14 @@ export default function MusicPlayer() {
                 mb: 2,
               }}
             >
-              THE WXRDIES
+              {playlist.data.title}
             </Typography>
           </Box>
         </Stack>
 
         <Stack direction='row' spacing={2} alignItems='center' mb={4}>
-          <IconButton
-            sx={{
-              width: 56,
-              height: 56,
-              color: '#1ed760',
-            }}
-          >
-            <PlayCircle sx={{ fontSize: 56 }} />
-          </IconButton>
+          {/* Play Top */}
+          <PlaySongButtonTop item={playlist.data} />
           <IconButton>
             <Add />
           </IconButton>
@@ -104,9 +103,9 @@ export default function MusicPlayer() {
             </Typography>
           </Stack>
           <List>
-            {songs.map((song) => (
+            {playlist.data.songs.map((song, index) => (
               <ListItem
-                key={song.id}
+                key={song._id}
                 sx={{
                   '&:hover': {
                     bgcolor: 'rgba(255,255,255,0.1)',
@@ -136,20 +135,19 @@ export default function MusicPlayer() {
                     },
                   }}
                 >
-                  <span className='track-number'>{song.id}</span>
-                  <Button
-                    className='play-icon'
-                    disableRipple
-                    sx={{ background: 'transparent', color: 'white' }}
-                  >
-                    <PlayArrow />
-                  </Button>
+                  <span className='track-number'>{index++}</span>
+                  {/* Button */}
+                  <PlaySongButtonAlbum song={song} item={playlist.data} />
                 </Typography>
-                <ListItemText
-                  primary={song.title}
-                  secondary={song.artist}
-                  sx={{ flex: 1 }}
-                />
+                <Box sx={{ flex: 1 }}>
+                  <Link
+                    href={`/song/${song.slug}`}
+                    style={{ color: '#fff', textDecoration: 'none' }}
+                  >
+                    {song.title}
+                  </Link>
+                  <Typography>{playlist.data.creator.name}</Typography>
+                </Box>
                 <Box
                   sx={{
                     width: 100,
@@ -159,15 +157,9 @@ export default function MusicPlayer() {
                     gap: 1,
                   }}
                 >
-                  <Typography>{song.duration}</Typography>
-                  <MoreHoriz
-                    sx={{
-                      opacity: 0,
-                      '.MuiListItem-root:hover &': {
-                        opacity: 1,
-                      },
-                    }}
-                  />
+                  <Typography>{convertToMinute(song.duration)}</Typography>
+                  {/* More Button */}
+                  <MoreButton song={song} />
                 </Box>
               </ListItem>
             ))}

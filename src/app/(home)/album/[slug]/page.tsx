@@ -81,7 +81,7 @@ export default async function AlbumPage({
 
         <Stack direction='row' spacing={2} alignItems='center' mb={4}>
           {/* Play Top */}
-          <PlaySongButtonTop album={album.data} />
+          <PlaySongButtonTop item={album.data} />
           <IconButton>
             <Add />
           </IconButton>
@@ -145,7 +145,7 @@ export default async function AlbumPage({
                 >
                   <span className='track-number'>{index++}</span>
                   {/* Button */}
-                  <PlaySongButtonAlbum song={song} album={album.data} />
+                  <PlaySongButtonAlbum song={song} item={album.data} />
                 </Typography>
                 <Box sx={{ flex: 1 }}>
                   <Link
