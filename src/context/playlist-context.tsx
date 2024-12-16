@@ -35,10 +35,12 @@ export default function PlaylistProvider({
 
   const fetchPlaylists = async () => {
     if (!session?.accessToken) return;
-
     const data = await playlistApi.getMyPlaylists(session.accessToken);
-
-    setPlaylists(data.data);
+    if (data.message === 'success') {
+      setPlaylists(data.data);
+    } else {
+      setPlaylists([]);
+    }
   };
 
   return (

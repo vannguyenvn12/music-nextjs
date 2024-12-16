@@ -42,7 +42,7 @@ export default function AudioFooter() {
     if (!audioRef.current?.audio?.current) return;
 
     audioRef.current.audio.current.currentTime = currentDuration;
-  }, [isPlaying, currentDuration]);
+  }, [currentDuration]);
 
   useEffect(() => {
     setMounted(true);

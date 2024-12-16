@@ -28,7 +28,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {Object.entries(result).map(([artistName, songs]) => (
+      {(Object.entries(result) || []).map(([artistName, songs]) => (
         <Box sx={{ mb: 4 }} key={artistName}>
           <Box
             sx={{
@@ -49,7 +49,7 @@ export default async function HomePage() {
             </Typography>
           </Box>
           <Grid container spacing={2}>
-            {songs.map((album) => (
+            {songs?.map((album) => (
               <Grid size={2} key={album._id}>
                 <AlbumCard album={album} />
               </Grid>
